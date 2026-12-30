@@ -102,9 +102,9 @@ export const career: Job[] = [
 		},
 		summary: {
 			'pt-BR':
-				'Um sistema de gestão de afiliados que começou com nove casas de apostas no Brasil e chegou a Malta, Espanha e Portugal. A WA comprou a empresa por causa dele, e o time foi junto.',
-			en: 'An affiliate management system that started with nine betting houses in Brazil and reached Malta, Spain and Portugal. WA bought the company because of it, and the team went along.',
-			es: 'Un sistema de gestión de afiliados que empezó con nueve casas de apuestas en Brasil y llegó a Malta, España y Portugal. WA compró la empresa por él, y el equipo se fue con el producto.',
+				'Um sistema de gestão de afiliados para o mercado de iGaming, que começou com nove marcas no Brasil e chegou a Malta, Espanha e Portugal. A WA comprou a empresa por causa dele, e o time foi junto.',
+			en: 'An affiliate management system for the iGaming market, which started with nine brands in Brazil and reached Malta, Spain and Portugal. WA bought the company because of it, and the team went along.',
+			es: 'Un sistema de gestión de afiliados para el mercado de iGaming, que empezó con nueve marcas en Brasil y llegó a Malta, España y Portugal. WA compró la empresa por él, y el equipo se fue con el producto.',
 		},
 		highlights: {
 			'pt-BR': [

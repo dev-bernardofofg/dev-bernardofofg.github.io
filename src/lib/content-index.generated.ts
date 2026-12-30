@@ -104,9 +104,9 @@ export const projectsIndex: Project[] = [
 		tags: ['React', 'MongoDB', 'Redis'],
 		summary: {
 			'pt-BR':
-				'Um CRM para casas de apostas. Junta o que a casa sabe de cada cliente, ajuda a falar com ele na hora certa e mostra no que deu.',
-			en: 'A CRM for betting houses. It gathers what the house knows about each customer, helps to talk to them at the right time and shows what came of it.',
-			es: 'Un CRM para casas de apuestas. Reúne lo que la casa sabe de cada cliente, ayuda a hablarle en el momento justo y muestra qué resultó.',
+				'Um CRM para o mercado de iGaming. Junta o que a empresa sabe de cada cliente, ajuda a falar com ele na hora certa e mostra no que deu.',
+			en: 'A CRM for the iGaming market. It gathers what the company knows about each customer, helps to talk to them at the right time and shows what came of it.',
+			es: 'Un CRM para el mercado de iGaming. Reúne lo que la empresa sabe de cada cliente, ayuda a hablarle en el momento justo y muestra qué resultó.',
 		},
 		repos: [],
 	},
