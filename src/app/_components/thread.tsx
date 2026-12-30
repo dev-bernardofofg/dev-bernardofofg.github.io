@@ -95,7 +95,10 @@ const Thread = ({ shape }: { shape: ThreadShape }) => (
 );
 
 export const ThreadGrid = ({ children }: { children: React.ReactNode }) => (
-	<div className="-ml-2 grid grid-cols-[36px_minmax(0,1fr)] lg:ml-0 lg:grid-cols-[clamp(32px,11vw,140px)_minmax(0,1fr)]">
+	<div
+		data-thread
+		className="-ml-2 grid grid-cols-[36px_minmax(0,1fr)] lg:ml-0 lg:grid-cols-[clamp(32px,11vw,140px)_minmax(0,1fr)]"
+	>
 		{children}
 	</div>
 );
@@ -109,6 +112,14 @@ type ThreadRowProps = {
 export const ThreadRow = ({ shape, className, children }: ThreadRowProps) => (
 	<>
 		<Thread shape={shape} />
-		<div className={cn('min-w-0', className)}>{children}</div>
+		<div
+			className={cn(
+				'min-w-0 [&>h2:first-child]:mt-0',
+				shape === 'end' ? 'pb-2 pl-2 lg:pl-3' : 'pb-12 lg:pb-16',
+				className,
+			)}
+		>
+			{children}
+		</div>
 	</>
 );

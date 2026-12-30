@@ -40,13 +40,8 @@ export const CareerSection = () => {
 				</ThreadRow>
 				{career.map((job) => {
 					const highlights = localize(job.highlights, locale);
-					const last = job.thread === 'end';
 					return (
-						<ThreadRow
-							key={job.company['pt-BR']}
-							shape={job.thread}
-							className={last ? 'pb-2 pl-2 lg:pl-3' : 'pb-12 lg:pb-16'}
-						>
+						<ThreadRow key={job.company['pt-BR']} shape={job.thread}>
 							<div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
 								<h3 className="font-display text-[28px] leading-[1.2] lg:text-[36px]">
 									{localize(job.company, locale)}

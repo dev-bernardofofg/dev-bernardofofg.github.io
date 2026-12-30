@@ -22,6 +22,24 @@ test.describe('routes render', () => {
 		await expect(title).toBeInViewport();
 	});
 
+	test('fideliza opens from the home with its screens', async ({ page }) => {
+		for (const locale of ['', '/en', '/es']) {
+			await page.goto(locale || '/');
+			await page.locator('#projetos a[href$="/projetos/fideliza"]').click();
+			await expect(page).toHaveURL(new RegExp(`${locale}/projetos/fideliza$`));
+			await expect(page.locator('article dl > div')).toHaveCount(4);
+			const screens = page.locator('article picture img');
+			await expect(screens).toHaveCount(3);
+			for (const screen of await screens.all()) {
+				await screen.scrollIntoViewIfNeeded();
+				await expect(screen).toHaveJSProperty('complete', true);
+				expect(
+					await screen.evaluate((img: HTMLImageElement) => img.naturalWidth),
+				).toBeGreaterThan(0);
+			}
+		}
+	});
+
 	test('removed projects are gone and old links go to the list', async ({
 		page,
 	}) => {

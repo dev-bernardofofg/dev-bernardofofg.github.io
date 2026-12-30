@@ -1,0 +1,124 @@
+---
+locale: pt-BR
+name: Fideliza
+year: '2026'
+tags: [React, MongoDB, Redis]
+summary: "Um CRM para casas de apostas. Junta o que a casa sabe de cada cliente, ajuda a falar com ele na hora certa e mostra no que deu."
+---
+
+<Screenshot name="fideliza-cliente" alt="Ficha de um cliente no Fideliza, com depósitos, último acesso, contato e indicadores" caption="Tela do redesenho, com dados de exemplo." priority />
+
+## Do cliente ao resultado
+
+<ThreadGrid>
+
+<ThreadRow shape="loop">
+
+### Conhecer
+
+Cada cliente tem uma ficha só: depósitos, apostas, acessos e tudo o que já recebeu.
+
+As segmentações juntam quem tem algo em comum. A estática congela a lista. A dinâmica se atualiza sozinha conforme as pessoas mudam.
+
+<Modules>
+
+Painel, clientes, segmentações
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Falar
+
+A campanha fala com um grupo, na hora marcada ou quando algo acontece. A regra reage a cada pessoa, no momento em que ela age.
+
+<RuleSteps
+  steps={[
+    { label: 'Quando', text: 'a pessoa faz um depósito' },
+    { label: 'Quem', text: 'todos, ou uma segmentação' },
+    { label: 'Se', text: 'for o primeiro do dia' },
+    { label: 'Então', text: 'manda a mensagem de bônus' },
+  ]}
+/>
+
+<Screenshot name="fideliza-regra" alt="Regra de automação montada em blocos: quando, quem, se, limites e então" caption="Tela do redesenho, com dados de exemplo." className="max-w-[620px]" />
+
+<Modules>
+
+Campanhas, regras de automação, acionadores
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Chegar
+
+A mesma operação sai por vários canais, com os links medidos. Um envio pode esperar a aprovação de alguém antes de sair.
+
+<Modules>
+
+SMS, RCS, e-mail, push, pop-up, caixa de entrada, links encurtados, aprovações
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Medir
+
+Depois do envio, os relatórios mostram quem recebeu, quem voltou, quanto movimentou e quanto custou.
+
+<Screenshot name="fideliza-relatorio" alt="Relatório geral do mês, com novos clientes, clientes ativos, lucro e um gráfico por dia" caption="Tela do redesenho, com dados de exemplo." />
+
+<Modules>
+
+Geral, clientes, financeiro, funil, comunicação
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Cuidar da casa
+
+Um sistema, muitas empresas. Cada uma com a própria marca, os próprios provedores de envio e o próprio saldo. Cada pessoa da equipe vê só o que o perfil dela permite, e toda mudança fica registrada com o antes e o depois.
+
+<Modules>
+
+Empresas, provedores, saldo de envios, usuários e perfis, auditoria
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Por dentro
+
+Front em React, duas APIs, MongoDB e Redis.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Onde eu entrei
+
+Entrei em outubro de 2026, como freela, num produto que já existia. Trabalho nas regras de automação, nos pop-ups, no push e na caixa de entrada, e no redesenho das telas para computador e celular.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+### O que eu faria diferente hoje
+
+Cuidaria da organização e da estrutura do projeto desde o começo, e facilitaria mais a vida do usuário final.
+
+</ThreadRow>
+
+</ThreadGrid>

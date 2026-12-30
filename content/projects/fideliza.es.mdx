@@ -1,0 +1,124 @@
+---
+locale: es
+name: Fideliza
+year: '2026'
+tags: [React, MongoDB, Redis]
+summary: "Un CRM para casas de apuestas. Reúne lo que la casa sabe de cada cliente, ayuda a hablarle en el momento justo y muestra qué resultó."
+---
+
+<Screenshot name="fideliza-cliente" alt="Ficha de un cliente en Fideliza, con depósitos, último acceso, contacto e indicadores" caption="Pantalla del rediseño, con datos de ejemplo. El producto está en portugués." priority />
+
+## Del cliente al resultado
+
+<ThreadGrid>
+
+<ThreadRow shape="loop">
+
+### Conocer
+
+Cada cliente tiene una sola ficha: depósitos, apuestas, accesos y todo lo que ya recibió.
+
+Las segmentaciones juntan a quienes tienen algo en común. La estática congela la lista. La dinámica se actualiza sola a medida que las personas cambian.
+
+<Modules>
+
+Panel, clientes, segmentaciones
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Hablar
+
+La campaña le habla a un grupo, a una hora fijada o cuando algo pasa. La regla reacciona a cada persona, en el momento en que actúa.
+
+<RuleSteps
+  steps={[
+    { label: 'Cuándo', text: 'la persona hace un depósito' },
+    { label: 'Quién', text: 'todos, o una segmentación' },
+    { label: 'Si', text: 'es el primero del día' },
+    { label: 'Entonces', text: 'envía el mensaje de bono' },
+  ]}
+/>
+
+<Screenshot name="fideliza-regra" alt="Regla de automatización armada en bloques: cuándo, quién, si, límites y entonces" caption="Pantalla del rediseño, con datos de ejemplo. El producto está en portugués." className="max-w-[620px]" />
+
+<Modules>
+
+Campañas, reglas de automatización, disparadores
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Llegar
+
+La misma operación sale por varios canales, con los enlaces medidos. Un envío puede esperar la aprobación de alguien antes de salir.
+
+<Modules>
+
+SMS, RCS, correo, push, pop-up, bandeja de entrada, enlaces cortos, aprobaciones
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Medir
+
+Después del envío, los informes muestran quién lo recibió, quién volvió, cuánto movió y cuánto costó.
+
+<Screenshot name="fideliza-relatorio" alt="Informe general del mes, con clientes nuevos, clientes activos, ganancia y un gráfico por día" caption="Pantalla del rediseño, con datos de ejemplo. El producto está en portugués." />
+
+<Modules>
+
+General, clientes, financiero, embudo, comunicación
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Cuidar la casa
+
+Un sistema, muchas empresas. Cada una con su marca, sus proveedores de envío y su saldo. Cada persona del equipo ve solo lo que su perfil permite, y todo cambio queda registrado con el antes y el después.
+
+<Modules>
+
+Empresas, proveedores, saldo de envíos, usuarios y perfiles, auditoría
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Por dentro
+
+Front en React, dos APIs, MongoDB y Redis.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Dónde entré
+
+Entré en octubre de 2026, como freelance, en un producto que ya existía. Trabajo en las reglas de automatización, los pop-ups, el push y la bandeja de entrada, y en el rediseño de las pantallas para computadora y celular.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+### Lo que haría distinto hoy
+
+Cuidaría la organización y la estructura del proyecto desde el principio, y le facilitaría más la vida al usuario final.
+
+</ThreadRow>
+
+</ThreadGrid>

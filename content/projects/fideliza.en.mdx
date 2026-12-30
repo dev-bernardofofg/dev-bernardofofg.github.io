@@ -1,0 +1,124 @@
+---
+locale: en
+name: Fideliza
+year: '2026'
+tags: [React, MongoDB, Redis]
+summary: "A CRM for betting houses. It gathers what the house knows about each customer, helps to talk to them at the right time and shows what came of it."
+---
+
+<Screenshot name="fideliza-cliente" alt="A customer profile in Fideliza, with deposits, last access, contact details and indicators" caption="Screen from the redesign, with sample data. The product is in Portuguese." priority />
+
+## From customer to result
+
+<ThreadGrid>
+
+<ThreadRow shape="loop">
+
+### Know
+
+Each customer has a single profile: deposits, bets, visits and everything they have received.
+
+Segments group people who have something in common. A static one freezes the list. A dynamic one updates itself as people change.
+
+<Modules>
+
+Dashboard, customers, segments
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Talk
+
+A campaign talks to a group, at a set time or when something happens. A rule reacts to each person, the moment they act.
+
+<RuleSteps
+  steps={[
+    { label: 'When', text: 'the person makes a deposit' },
+    { label: 'Who', text: 'everyone, or one segment' },
+    { label: 'If', text: 'it is the first of the day' },
+    { label: 'Then', text: 'send the bonus message' },
+  ]}
+/>
+
+<Screenshot name="fideliza-regra" alt="An automation rule built in blocks: when, who, if, limits and then" caption="Screen from the redesign, with sample data. The product is in Portuguese." className="max-w-[620px]" />
+
+<Modules>
+
+Campaigns, automation rules, triggers
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Reach
+
+The same operation goes out through several channels, with measured links. A send can wait for someone's approval before it leaves.
+
+<Modules>
+
+SMS, RCS, email, push, pop-up, inbox, short links, approvals
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Measure
+
+After the send, reports show who received it, who came back, how much it moved and how much it cost.
+
+<Screenshot name="fideliza-relatorio" alt="Monthly overview report, with new customers, active customers, profit and a daily chart" caption="Screen from the redesign, with sample data. The product is in Portuguese." />
+
+<Modules>
+
+Overview, customers, financial, funnel, communication
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Run the house
+
+One system, many companies. Each has its own brand, its own delivery providers and its own balance. Each team member sees only what their role allows, and every change is recorded with its before and after.
+
+<Modules>
+
+Companies, providers, sending balance, users and roles, audit log
+
+</Modules>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+### Under the hood
+
+React front-end, two APIs, MongoDB and Redis.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+### Where I came in
+
+I joined in October 2026, as a freelancer, on a product that already existed. I work on the automation rules, the pop-ups, push and the inbox, and on the redesign of the screens for desktop and mobile.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+### What I would do differently today
+
+I would take care of the project's organization and structure from the start, and make life easier for the end user.
+
+</ThreadRow>
+
+</ThreadGrid>

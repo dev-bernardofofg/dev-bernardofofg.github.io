@@ -53,6 +53,10 @@
 			"status": "Producto propio, en línea",
 			"summary": "¿Cuánto puedo gastar todavía hasta el próximo sueldo? La app entera existe para responder eso con un solo número.",
 			"phone": "Pantalla inicial de Moneyly con el saldo libre, datos de ejemplo"
+		},
+		"fideliza": {
+			"status": "Freelance, desde oct 2026",
+			"summary": "CRM para casas de apuestas, de la ficha del cliente al informe. Trabajo en las reglas de automatización, los pop-ups y la bandeja de entrada."
 		}
 	},
 	"contact": {

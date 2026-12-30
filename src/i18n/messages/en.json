@@ -53,6 +53,10 @@
 			"status": "My own product, live",
 			"summary": "How much can I still spend before the next paycheck? The whole app exists to answer that with a single number.",
 			"phone": "Moneyly home screen showing the free balance, sample data"
+		},
+		"fideliza": {
+			"status": "Freelance, since Oct 2026",
+			"summary": "A CRM for betting houses, from the customer profile to the report. I work on the automation rules, the pop-ups and the inbox."
 		}
 	},
 	"contact": {

@@ -90,6 +90,23 @@ export const ProjectsSection = () => {
 					<MoneylyPhone label={t('moneyly.phone')} />
 				</div>
 			</div>
+			<div className="mt-9 flex flex-wrap items-center gap-x-12 gap-y-2.5 border-line border-t py-7 lg:mt-14">
+				<div className="flex-[1_1_100%] lg:flex-[0_1_270px]">
+					<h3 className="font-display text-[28px] leading-[1.2] lg:text-[30px]">
+						Fideliza
+					</h3>
+					<p className="mt-1 text-[16px] text-muted">{t('fideliza.status')}</p>
+				</div>
+				<p className="flex-[2_1_400px] text-[18px] text-secondary leading-[1.7] lg:text-[19px] lg:leading-[1.6]">
+					{t('fideliza.summary')}
+				</p>
+				<Link
+					href="/projetos/fideliza"
+					className={buttonClass('outline', 'mt-2 w-full sm:w-auto lg:mt-0')}
+				>
+					{t('seeHow')}
+				</Link>
+			</div>
 		</section>
 	);
 };

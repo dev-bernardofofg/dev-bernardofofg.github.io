@@ -1,7 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Callout } from '@/app/_components/mdx/callout';
+import { RuleSteps } from '@/app/_components/mdx/rule-steps';
 import { Snippet } from '@/app/_components/mdx/snippet';
+import { Screenshot } from '@/app/_components/screenshot';
+import { ThreadGrid, ThreadRow } from '@/app/_components/thread';
 import type { Locale } from '@/i18n/config';
 import { defaultLocale } from '@/i18n/config';
 import matter from 'gray-matter';
@@ -12,13 +15,29 @@ const contentRoot = path.join(process.cwd(), 'content');
 const components = {
 	Callout,
 	Snippet,
+	RuleSteps,
+	Screenshot,
+	ThreadGrid,
+	ThreadRow,
+	Modules: ({ children }: { children: React.ReactNode }) => (
+		<div className="[&_p]:mt-3.5 [&_p]:text-[16px] [&_p]:text-muted [&_p]:leading-normal md:[&_p]:text-[17px]">
+			{children}
+		</div>
+	),
 	h2: ({ children }: { children?: React.ReactNode }) => (
-		<h2 className="mt-12 font-display text-[30px] leading-[1.25] md:text-[36px]">
+		<h2 className="mt-12 font-display text-[30px] leading-[1.25] has-[+[data-thread]]:mt-16 has-[+[data-thread]]:mb-8 has-[+[data-thread]]:text-[36px] md:text-[36px] md:has-[+[data-thread]]:mt-24 md:has-[+[data-thread]]:mb-12 md:has-[+[data-thread]]:text-[48px]">
 			{children}
 		</h2>
 	),
+	h3: ({ children }: { children?: React.ReactNode }) => (
+		<h3 className="font-display text-[30px] leading-[1.25] md:text-[36px]">
+			{children}
+		</h3>
+	),
 	p: ({ children }: { children?: React.ReactNode }) => (
-		<p className="mt-5 text-[18px] leading-[1.7] md:text-[21px]">{children}</p>
+		<p className="mt-5 max-w-[760px] text-[18px] leading-[1.7] md:text-[21px]">
+			{children}
+		</p>
 	),
 	code: ({ children }: { children?: React.ReactNode }) => (
 		<code className="font-mono text-[0.86em] text-code-highlight">

@@ -63,6 +63,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
 	const t = await getTranslations('projects');
 	const body = await getProjectBody(project.id, locale);
+	const repos = (project.repos ?? []).filter(
+		(repo) => repo.url !== project.link,
+	);
 
 	return (
 		<article className="page-width pt-6 md:pt-10">
@@ -80,14 +83,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 				{localize(project.summary, locale)}
 			</p>
 			<p className="mt-3 text-[16px] text-muted">{project.tags.join(', ')}</p>
-			<div className="mt-8 max-w-[760px]">{body}</div>
-			<div className="mt-12 flex flex-wrap gap-3.5">
-				<a href={project.link} className={buttonClass('filled')}>
-					{localize(project.linkLabel, locale)}
-				</a>
-				{project.repos
-					?.filter((repo) => repo.url !== project.link)
-					.map((repo) => (
+			<div className="mt-8">{body}</div>
+			{(project.link || repos.length > 0) && (
+				<div className="mt-12 flex flex-wrap gap-3.5">
+					{project.link && project.linkLabel && (
+						<a href={project.link} className={buttonClass('filled')}>
+							{localize(project.linkLabel, locale)}
+						</a>
+					)}
+					{repos.map((repo) => (
 						<a
 							key={repo.url}
 							href={repo.url}
@@ -96,7 +100,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 							{localize(repo.label, locale)}
 						</a>
 					))}
-			</div>
+				</div>
+			)}
 		</article>
 	);
 }

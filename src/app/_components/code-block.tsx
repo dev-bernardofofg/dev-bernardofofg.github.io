@@ -20,7 +20,7 @@ export const CodeBlock = ({ file, code, html }: CodeBlockProps) => {
 	};
 
 	return (
-		<figure className="my-8">
+		<figure className="my-8 max-w-[760px]">
 			<figcaption className="flex items-center justify-between gap-4 text-[16px] text-muted">
 				{file}
 				<button

@@ -26,15 +26,11 @@ export type Project = {
 	id: string;
 	name: string;
 	year: string;
-	tech: string;
-	link: string;
-	linkLabel: Translated<string>;
+	link?: string;
+	linkLabel?: Translated<string>;
 	repos?: RepoLink[];
 	tags: string[];
 	summary: Translated<string>;
-	problem: Translated<string>;
-	decision: Translated<string>;
-	result: Translated<string>;
 };
 
 export const profile = {

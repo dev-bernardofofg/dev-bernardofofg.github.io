@@ -98,11 +98,22 @@ export const postsIndex: Post[] = [
 
 export const projectsIndex: Project[] = [
 	{
+		id: 'fideliza',
+		name: 'Fideliza',
+		year: '2026',
+		tags: ['React', 'MongoDB', 'Redis'],
+		summary: {
+			'pt-BR':
+				'Um CRM para casas de apostas. Junta o que a casa sabe de cada cliente, ajuda a falar com ele na hora certa e mostra no que deu.',
+			en: 'A CRM for betting houses. It gathers what the house knows about each customer, helps to talk to them at the right time and shows what came of it.',
+			es: 'Un CRM para casas de apuestas. Reúne lo que la casa sabe de cada cliente, ayuda a hablarle en el momento justo y muestra qué resultó.',
+		},
+		repos: [],
+	},
+	{
 		id: 'moneyly',
 		name: 'Moneyly',
 		year: '2025',
-		tech: 'next · express · drizzle',
-		link: 'https://moneyly-front.vercel.app/',
 		tags: [
 			'Next.js',
 			'TypeScript',
@@ -112,6 +123,7 @@ export const projectsIndex: Project[] = [
 			'Drizzle ORM',
 			'PostgreSQL',
 		],
+		link: 'https://moneyly-front.vercel.app/',
 		linkLabel: {
 			'pt-BR': 'Ver projeto ao vivo ↗',
 			en: 'View live project ↗',
@@ -122,22 +134,6 @@ export const projectsIndex: Project[] = [
 				'Aplicação completa de gestão financeira pessoal: dashboard inteligente, transações, orçamentos e metas de poupança.',
 			en: 'Full personal finance app: smart dashboard, transactions, budgets and savings goals.',
 			es: 'Aplicación completa de gestión financiera personal: dashboard inteligente, transacciones, presupuestos y metas de ahorro.',
-		},
-		problem: {
-			'pt-BR': 'Gestão financeira pessoal espalhada em planilhas.',
-			en: 'Personal finance scattered across spreadsheets.',
-			es: 'Gestión financiera personal dispersa en hojas de cálculo.',
-		},
-		decision: {
-			'pt-BR':
-				'Front Next.js + API Express com Drizzle/PostgreSQL e contrato OpenAPI.',
-			en: 'Next.js front + Express API with Drizzle/PostgreSQL and an OpenAPI contract.',
-			es: 'Front Next.js + API Express con Drizzle/PostgreSQL y contrato OpenAPI.',
-		},
-		result: {
-			'pt-BR': 'App completo: transações, orçamentos e metas de poupança.',
-			en: 'Full app: transactions, budgets and savings goals.',
-			es: 'App completa: transacciones, presupuestos y metas de ahorro.',
 		},
 		repos: [
 			{

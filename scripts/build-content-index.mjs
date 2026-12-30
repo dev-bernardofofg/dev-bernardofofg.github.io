@@ -123,17 +123,17 @@ const buildProjects = () => {
 			id: slug,
 			name: required(d.name, `${slug}.name`),
 			year: required(d.year, `${slug}.year`),
-			tech: required(d.tech, `${slug}.tech`),
-			link: required(d.link, `${slug}.link`),
 			tags: required(d.tags, `${slug}.tags`),
-			linkLabel: translatedField(bySlug, 'linkLabel', slug),
+			// projeto de cliente pode não ter link aberto
+			...(d.link && {
+				link: d.link,
+				linkLabel: translatedField(bySlug, 'linkLabel', slug),
+			}),
 			summary: translatedField(bySlug, 'summary', slug),
-			problem: translatedField(bySlug, 'problem', slug),
-			decision: translatedField(bySlug, 'decision', slug),
-			result: translatedField(bySlug, 'result', slug),
 			repos,
 		});
 	}
+	projects.sort((a, b) => b.year.localeCompare(a.year));
 	return projects;
 };
 
