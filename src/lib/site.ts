@@ -1,8 +1,12 @@
 import type { Locale } from '@/i18n/config';
 
+// Na Vercel, o endereço de produção vem do próprio projeto: trocar de projeto
+// ou de domínio não pede mudança aqui.
+const productionHost =
+	process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'bernardofofg.vercel.app';
+
 export const siteUrl =
-	process.env.NEXT_PUBLIC_SITE_URL ??
-	'https://bernardofofg-github-io.vercel.app';
+	process.env.NEXT_PUBLIC_SITE_URL ?? `https://${productionHost}`;
 
 // localePrefix 'as-needed': pt-BR sem prefixo, en/es com.
 export const localeUrls = (path: string): Record<Locale, string> => {
