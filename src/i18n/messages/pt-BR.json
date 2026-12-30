@@ -1,81 +1,79 @@
 {
+	"meta": {
+		"title": "Bernardo Filipe, desenvolvedor full-stack",
+		"description": "Comecei pela tela e fui puxando o fio até o banco. Minha trajetória, meus projetos e o que anotei no caminho."
+	},
 	"nav": {
-		"home": "Início",
-		"blog": "Blog",
-		"projects": "Projetos",
-		"about": "Sobre",
-		"contact": "Contato",
-		"toggleTheme": "Alternar tema"
+		"main": "Principal",
+		"home": "Bernardo Filipe, início",
+		"career": "trajetória",
+		"projects": "projetos",
+		"notes": "anotações",
+		"contact": "contato",
+		"language": "Idioma"
 	},
 	"hero": {
-		"available": "Disponível para projetos",
-		"title": "Full-stack especializado em front-end, com código limpo e <highlight>alta performance.</highlight>",
-		"description": "React, Next.js e TypeScript em produção — do componente ao deploy. Sou o Bernardo: entrego experiências digitais de alta qualidade e escrevo sobre as decisões no caminho.",
+		"line1": "Comecei pela tela.",
+		"line2": "Fui puxando o fio",
+		"line3": "até o banco.",
+		"role": "desenvolvedor <mark>full-stack</mark>",
 		"viewProjects": "Ver projetos",
-		"readBlog": "Ler o blog",
-		"downloadCv": "Download CV"
+		"downloadCv": "Baixar currículo",
+		"drawing": "Uma linha só desenha uma tela, desce, dá um laço e desenha um banco de dados"
 	},
-	"about": {
-		"title": "Sobre"
-	},
-	"stack": {
-		"title": "Stack em produção",
-		"subtitle": "domínio medido por uso real, não por badges"
+	"career": {
+		"title": "Por onde passei"
 	},
 	"blog": {
-		"title": "Blog",
-		"description": "Curiosidades de desenvolvimento, padrões de código e boas práticas — com os snippets que provam o ponto.",
-		"viewAll": "ver todos",
-		"continueReading": "continuar lendo",
-		"readPost": "ler post",
 		"filterAll": "tudo",
 		"min": "min",
 		"minRead": "min de leitura",
-		"backToAll": "todos os posts",
-		"backToBlog": "voltar ao blog",
-		"relatedTitle": "LEIA TAMBÉM",
 		"copy": "copiar",
-		"copied": "✓ copiado"
+		"title": "Anotações",
+		"description": "Bugs que me morderam, padrões que ficaram e coisas pequenas que eu queria ter sabido antes.",
+		"homeTitle": "O que aprendi no caminho",
+		"viewAll": "Ver todas as anotações",
+		"backToAll": "Todas as anotações",
+		"relatedTitle": "Puxando o mesmo fio",
+		"copied": "copiado",
+		"categories": {
+			"pattern": "padrão",
+			"deep-dive": "mergulho",
+			"til": "aprendi hoje"
+		}
 	},
 	"projects": {
 		"title": "Projetos",
-		"selectedTitle": "Projetos selecionados",
-		"description": "O que construí, com o contexto técnico: problema, decisões de arquitetura e resultado.",
-		"viewAll": "ver todos",
-		"caseStudy": "estudo de caso",
-		"caseStudyLabel": "ESTUDO DE CASO",
-		"backToAll": "todos os projetos",
-		"back": "voltar",
-		"problem": "PROBLEMA",
-		"decision": "DECISÃO",
-		"result": "RESULTADO"
+		"homeTitle": "O que eu construí, do banco à tela",
+		"description": "O que construí, com o problema, as decisões e o resultado.",
+		"seeHow": "Ver como foi feito",
+		"openApp": "Abrir o app",
+		"backToAll": "Todos os projetos",
+		"moneyly": {
+			"status": "Produto próprio, no ar",
+			"summary": "Quanto ainda dá pra gastar até o próximo salário? O app inteiro existe para responder isso com um número só.",
+			"phone": "Tela inicial do Moneyly com o Saldo Livre, dados de exemplo"
+		}
 	},
 	"contact": {
-		"title": "Vamos conversar sobre o seu produto?",
-		"description": "Aberto a novas oportunidades, projetos e boas discussões técnicas. Respondo em até 24h.",
-		"copied": "✓ copiado!",
-		"cv": "CV"
+		"title": "Tem um fio solto aí? Me chama.",
+		"email": "Mandar um e-mail"
 	},
 	"footer": {
-		"madeBy": "Feito por Bernardo Filipe • {year}"
-	},
-	"languageSwitcher": {
-		"open": "Alternar idioma — atual: {language}",
-		"close": "Fechar menu de idiomas"
+		"cv": "currículo (PDF)"
 	},
 	"errors": {
 		"notFound": {
-			"title": "Página não encontrada",
-			"description": "O caminho não existe ou foi movido. Volte ao início ou dê uma olhada no blog.",
-			"home": "Voltar ao início",
-			"blog": "Ir para o blog"
+			"title": "Esse fio não leva a lugar nenhum.",
+			"description": "A página mudou de lugar ou nunca existiu (erro 404).",
+			"home": "Voltar pro começo",
+			"blog": "Ler as anotações"
 		},
 		"error": {
-			"label": "ERRO",
-			"title": "Algo deu errado",
-			"description": "Uma falha inesperada ocorreu ao renderizar esta página. Você pode tentar novamente ou voltar para o início.",
+			"title": "O fio arrebentou aqui.",
+			"description": "Algo quebrou ao montar esta página. Tente de novo ou volte pro começo.",
 			"retry": "Tentar de novo",
-			"home": "Voltar ao início"
+			"home": "Voltar pro começo"
 		}
 	}
 }

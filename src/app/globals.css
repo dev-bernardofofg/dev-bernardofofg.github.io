@@ -1,176 +1,167 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+/* Marca bf.: tema escuro único. A trama fica só no fundo da página e no menu;
+   código, prints e botões cheios são lisos. */
+@theme {
+	--color-background: #16261f;
+	--color-surface: #0e1a15;
+	--color-foreground: #efe9dc;
+	--color-secondary: #c5d3c9;
+	--color-muted: #a9bbaf;
+	--color-line: #35493f;
+	--color-outline: #8fa899;
+	--color-moss: #4c6759;
+	--color-thread: #ff7a52;
+	--color-thread-soft: #ff9470;
+	--color-code-text: #dce5de;
+	--color-code-highlight: #ffb59b;
 
-@theme inline {
-	--color-background: var(--bg);
-	--color-foreground: var(--fg);
-	--color-secondary: var(--fg-secondary);
-	--color-muted: var(--fg-muted);
-	--color-faint: var(--fg-faint);
-	--color-glass: var(--glass);
-	--color-glass-strong: var(--glass-strong);
-	--color-glass-border: var(--glass-border);
-	--color-accent-a: var(--accent-a);
-	--color-accent-b: var(--accent-b);
-	--color-code: #0f172a;
-	--color-code-header: #1e293b;
-	--color-code-text: #e2e8f0;
-	--color-tag: var(--tag-bg);
-
-	--font-sans: var(--font-jakarta), sans-serif;
+	--font-sans: var(--font-karla), sans-serif;
+	--font-display: var(--font-young-serif), serif;
 	--font-mono: var(--font-fira), monospace;
-
-	--shadow-card: var(--card-shadow);
-	--shadow-card-hover: var(--card-shadow-hover);
-	--shadow-nav-pill: var(--nav-pill-shadow);
-
-	--animate-page-in: page-in 0.35s ease both;
-}
-
-@keyframes page-in {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
 }
 
 :root {
-	--bg: #f4f6fb;
-	--fg: #1e293b;
-	--fg-secondary: #475569;
-	--fg-muted: #64748b;
-	--fg-faint: #94a3b8;
-	--glass: rgba(255, 255, 255, 0.65);
-	--glass-strong: rgba(255, 255, 255, 0.72);
-	--glass-border: rgba(255, 255, 255, 0.95);
-	--accent-a: #f05353;
-	--accent-b: #f97316;
-	--tag-bg: rgba(30, 41, 59, 0.06);
-	--card-shadow: 0 8px 28px rgba(30, 41, 59, 0.07);
-	--card-shadow-hover: 0 14px 36px rgba(30, 41, 59, 0.12);
-	--nav-pill-shadow: 0 1px 5px rgba(30, 41, 59, 0.12);
-	--nav-active-bg: #ffffff;
-	--bg-glow: radial-gradient(
-			ellipse 900px 520px at 12% -5%,
-			rgba(240, 83, 83, 0.22),
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 760px 480px at 92% 3%,
-			rgba(251, 146, 60, 0.18),
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 700px 500px at 55% 60%,
-			rgba(240, 83, 83, 0.1),
-			transparent 65%
-		);
+	color-scheme: dark;
+	--header: 72px;
+	/* largura do desenho da abertura em telas estreitas */
+	--drawing: clamp(140px, 28svh, 250px);
+
+	@media (width >= 48rem) {
+		--header: 82px;
+	}
 }
 
-.dark {
-	--bg: #0b1120;
-	--fg: #e2e8f0;
-	--fg-secondary: #94a3b8;
-	--fg-muted: #94a3b8;
-	--fg-faint: #64748b;
-	--glass: rgba(30, 41, 59, 0.45);
-	--glass-strong: rgba(30, 41, 59, 0.55);
-	--glass-border: rgba(148, 163, 184, 0.16);
-	--tag-bg: rgba(148, 163, 184, 0.12);
-	--card-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-	--card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
-	--nav-pill-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
-	--nav-active-bg: #1e293b;
-	--bg-glow: radial-gradient(
-			ellipse 900px 520px at 12% -5%,
-			rgba(240, 83, 83, 0.14),
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 760px 480px at 92% 3%,
-			rgba(251, 146, 60, 0.1),
-			transparent 60%
-		),
-		radial-gradient(
-			ellipse 700px 500px at 55% 60%,
-			rgba(240, 83, 83, 0.06),
-			transparent 65%
-		);
+@utility page-width {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 1144px; /* 1080 de conteúdo mais as margens */
+	padding-inline: 20px;
+
+	@media (width >= 48rem) {
+		padding-inline: 32px;
+	}
 }
 
-@utility glass-card {
-	background: var(--glass);
-	border: 1px solid var(--glass-border);
-	backdrop-filter: blur(14px);
+@utility weave {
+	background: var(--color-background) url("/trama.svg") 0 0 / 320px 320px;
 }
 
-@utility glass-card-strong {
-	background: var(--glass-strong);
-	border: 1px solid var(--glass-border);
-	backdrop-filter: blur(16px);
-}
-
-@utility accent-gradient {
-	background-image: linear-gradient(90deg, var(--accent-a), var(--accent-b));
-}
-
-@utility text-accent-gradient {
-	background-image: linear-gradient(90deg, var(--accent-a), var(--accent-b));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-
-@utility nav-pill-active {
-	background: var(--nav-active-bg);
-	box-shadow: var(--nav-pill-shadow);
+/* o canto dobrado da marca */
+@utility rounded-fold {
+	border-radius: 4px 18px 4px 4px;
 }
 
 @layer base {
+	html {
+		scroll-padding-top: var(--header);
+		scrollbar-color: var(--color-moss) var(--color-surface);
+	}
 	body {
-		@apply bg-background font-sans text-foreground;
-		background-image: var(--bg-glow);
-		background-attachment: fixed;
+		@apply weave font-sans text-foreground;
 	}
 	::selection {
-		background: rgba(240, 83, 83, 0.18);
+		background: var(--color-thread);
+		color: var(--color-background);
 	}
-	::-webkit-scrollbar {
-		display: none;
+	:focus-visible {
+		outline: 3px solid var(--color-thread);
+		outline-offset: 4px;
 	}
-	* {
-		scrollbar-width: none;
+	pre {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-moss) var(--color-surface);
 	}
 }
 
 .code-highlight pre {
 	margin: 0;
-	padding: 18px 22px;
+	padding: 22px 26px;
 	overflow-x: auto;
-	font-family: var(--font-fira), monospace;
-	font-size: 13px;
-	line-height: 1.85;
+	font-family: var(--font-mono);
+	font-size: 16px;
+	line-height: 1.8;
 }
 
-:focus-visible {
-	outline: 2px solid var(--accent-a);
-	outline-offset: 2px;
-	border-radius: 6px;
-}
-
+/* Movimento: só CSS, ligado à rolagem. Sem suporte ou com movimento reduzido,
+   tudo aparece pronto. O fio nunca se desloca, para a linha não quebrar. */
 @media (prefers-reduced-motion: no-preference) {
-	* {
+	html {
 		scroll-behavior: smooth;
+	}
+
+	@supports (animation-timeline: view()) {
+		.thread-draw {
+			animation: thread-draw linear both;
+			animation-timeline: view();
+			animation-range: entry-crossing calc(0% + 28vh) entry-crossing
+				calc(100% + 28vh);
+		}
+
+		.drift-lines,
+		.drift-button {
+			animation: drift-lines linear both;
+			animation-timeline: scroll();
+			animation-range: 0px 100vh;
+		}
+		.drift-button {
+			animation-name: drift-button;
+		}
+
+		@media (width >= 64rem) {
+			.drift-text {
+				animation: drift-text linear both;
+				animation-timeline: scroll();
+				animation-range: 0px 100vh;
+			}
+			.drift-phone,
+			.drift-code {
+				animation: drift-phone linear both;
+				animation-timeline: view();
+			}
+			.drift-code {
+				animation-name: drift-code;
+			}
+		}
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.animate-page-in {
-		animation: none;
+@keyframes thread-draw {
+	from {
+		clip-path: inset(-4px -8px calc(100% + 4px) -8px);
+	}
+	to {
+		clip-path: inset(-4px -8px -4px -8px);
+	}
+}
+@keyframes drift-text {
+	to {
+		transform: translateY(24vh);
+	}
+}
+@keyframes drift-lines {
+	to {
+		transform: translateY(14px);
+	}
+}
+@keyframes drift-button {
+	to {
+		transform: translateY(20px);
+	}
+}
+@keyframes drift-phone {
+	from {
+		transform: translateY(34px);
+	}
+	to {
+		transform: translateY(-34px);
+	}
+}
+@keyframes drift-code {
+	from {
+		transform: translateY(-14px);
+	}
+	to {
+		transform: translateY(14px);
 	}
 }

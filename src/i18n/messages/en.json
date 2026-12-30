@@ -1,81 +1,79 @@
 {
+	"meta": {
+		"title": "Bernardo Filipe, full-stack developer",
+		"description": "I started at the screen and pulled the thread down to the database. My career, my projects and what I noted along the way."
+	},
 	"nav": {
-		"home": "Home",
-		"blog": "Blog",
-		"projects": "Projects",
-		"about": "About",
-		"contact": "Contact",
-		"toggleTheme": "Toggle theme"
+		"main": "Main",
+		"home": "Bernardo Filipe, home",
+		"career": "career",
+		"projects": "projects",
+		"notes": "notes",
+		"contact": "contact",
+		"language": "Language"
 	},
 	"hero": {
-		"available": "Available for projects",
-		"title": "Full-stack specialized in front-end, with clean code and <highlight>high performance.</highlight>",
-		"description": "React, Next.js and TypeScript in production — from component to deploy. I'm Bernardo: I deliver high-quality digital experiences and write about the decisions along the way.",
-		"viewProjects": "View projects",
-		"readBlog": "Read the blog",
-		"downloadCv": "Download CV"
+		"line1": "I started at the screen",
+		"line2": "and pulled the thread",
+		"line3": "down to the database.",
+		"role": "<mark>full-stack</mark> developer",
+		"viewProjects": "See projects",
+		"downloadCv": "Get my résumé",
+		"drawing": "A single line draws a screen, goes down, makes a loop and draws a database"
 	},
-	"about": {
-		"title": "About"
-	},
-	"stack": {
-		"title": "Stack in production",
-		"subtitle": "proficiency measured by real use, not badges"
+	"career": {
+		"title": "Where I've been"
 	},
 	"blog": {
-		"title": "Blog",
-		"description": "Development insights, code patterns and best practices — with the snippets that prove the point.",
-		"viewAll": "view all",
-		"continueReading": "continue reading",
-		"readPost": "read post",
 		"filterAll": "all",
 		"min": "min",
 		"minRead": "min read",
-		"backToAll": "all posts",
-		"backToBlog": "back to blog",
-		"relatedTitle": "READ NEXT",
 		"copy": "copy",
-		"copied": "✓ copied"
+		"title": "Notes",
+		"description": "Bugs that bit me, patterns that stayed and small things I wish I had known earlier.",
+		"homeTitle": "What I learned along the way",
+		"viewAll": "See all notes",
+		"backToAll": "All notes",
+		"relatedTitle": "Pulling the same thread",
+		"copied": "copied",
+		"categories": {
+			"pattern": "pattern",
+			"deep-dive": "deep dive",
+			"til": "learned today"
+		}
 	},
 	"projects": {
 		"title": "Projects",
-		"selectedTitle": "Selected projects",
-		"description": "What I built, with the technical context: problem, architecture decisions and outcome.",
-		"viewAll": "view all",
-		"caseStudy": "case study",
-		"caseStudyLabel": "CASE STUDY",
-		"backToAll": "all projects",
-		"back": "back",
-		"problem": "PROBLEM",
-		"decision": "DECISION",
-		"result": "RESULT"
+		"homeTitle": "What I built, from database to screen",
+		"description": "What I built, with the problem, the decisions and the result.",
+		"seeHow": "See how it was made",
+		"openApp": "Open the app",
+		"backToAll": "All projects",
+		"moneyly": {
+			"status": "My own product, live",
+			"summary": "How much can I still spend before the next paycheck? The whole app exists to answer that with a single number.",
+			"phone": "Moneyly home screen showing the free balance, sample data"
+		}
 	},
 	"contact": {
-		"title": "Shall we talk about your product?",
-		"description": "Open to new opportunities, projects and good technical discussions. I reply within 24h.",
-		"copied": "✓ copied!",
-		"cv": "CV"
+		"title": "Got a loose thread? Write to me.",
+		"email": "Send an email"
 	},
 	"footer": {
-		"madeBy": "Made by Bernardo Filipe • {year}"
-	},
-	"languageSwitcher": {
-		"open": "Switch language — current: {language}",
-		"close": "Close language menu"
+		"cv": "résumé (PDF)"
 	},
 	"errors": {
 		"notFound": {
-			"title": "Page not found",
-			"description": "This path does not exist or was moved. Head back home or check out the blog.",
-			"home": "Back home",
-			"blog": "Go to blog"
+			"title": "This thread leads nowhere.",
+			"description": "The page moved or never existed (error 404).",
+			"home": "Back to the start",
+			"blog": "Read the notes"
 		},
 		"error": {
-			"label": "ERROR",
-			"title": "Something went wrong",
-			"description": "An unexpected failure happened while rendering this page. You can try again or head back home.",
+			"title": "The thread snapped here.",
+			"description": "Something broke while building this page. Try again or go back to the start.",
 			"retry": "Try again",
-			"home": "Back home"
+			"home": "Back to the start"
 		}
 	}
 }

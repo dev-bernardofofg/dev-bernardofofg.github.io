@@ -1,6 +1,5 @@
 import { Footer } from '@/app/_components/footer';
 import { Header } from '@/app/_components/header';
-import { ThemeProvider } from '@/app/_components/theme-provider';
 import { type Locale, defaultLocale } from '@/i18n/config';
 import { routing } from '@/i18n/routing';
 import { feedPathFor } from '@/lib/rss';
@@ -10,26 +9,28 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
-import { Fira_Code, Plus_Jakarta_Sans } from 'next/font/google';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Fira_Code, Karla, Young_Serif } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import '../globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+const youngSerif = Young_Serif({
 	subsets: ['latin'],
-	weight: ['400', '500', '600', '700', '800'],
-	variable: '--font-jakarta',
+	weight: '400',
+	variable: '--font-young-serif',
+});
+
+const karla = Karla({
+	subsets: ['latin'],
+	weight: ['400', '700'],
+	variable: '--font-karla',
 });
 
 const fira = Fira_Code({
 	subsets: ['latin'],
-	weight: ['400', '500', '600'],
+	weight: '400',
 	variable: '--font-fira',
 });
-
-const title = 'Bernardo Filipe — Full-stack';
-const description =
-	'Full-stack especializado em front-end: React, Next.js e TypeScript em produção — do componente ao deploy.';
 
 export async function generateMetadata({
 	params,
@@ -39,6 +40,9 @@ export async function generateMetadata({
 	const { locale: raw } = await params;
 	const locale: Locale = hasLocale(routing.locales, raw) ? raw : defaultLocale;
 	const urls = localeUrls('/');
+	const t = await getTranslations({ locale, namespace: 'meta' });
+	const title = t('title');
+	const description = t('description');
 
 	return {
 		metadataBase: new URL(siteUrl),
@@ -53,13 +57,11 @@ export async function generateMetadata({
 			alternateLocale: routing.locales
 				.filter((l) => l !== locale)
 				.map((l) => ogLocale[l]),
-			images: ['/og-image.png'],
 		},
 		twitter: {
 			card: 'summary_large_image',
 			title,
 			description,
-			images: ['/og-image.png'],
 		},
 		icons: { icon: '/favicon.svg' },
 		alternates: {
@@ -86,17 +88,19 @@ export default async function LocaleLayout({
 	setRequestLocale(locale);
 
 	return (
-		<html lang={locale} suppressHydrationWarning>
-			<body className={cn(jakarta.variable, fira.variable, 'font-sans')}>
-				<ThemeProvider>
-					<NextIntlClientProvider>
-						<div className="flex min-h-svh flex-col pb-10">
-							<Header />
-							<main className="flex-1">{children}</main>
-							<Footer />
-						</div>
-					</NextIntlClientProvider>
-				</ThemeProvider>
+		<html
+			lang={locale}
+			data-scroll-behavior="smooth"
+			className={cn(youngSerif.variable, karla.variable, fira.variable)}
+		>
+			<body>
+				<NextIntlClientProvider>
+					<div className="flex min-h-svh flex-col overflow-x-clip">
+						<Header />
+						<main className="flex-1">{children}</main>
+						<Footer />
+					</div>
+				</NextIntlClientProvider>
 				<Analytics />
 				<SpeedInsights />
 			</body>

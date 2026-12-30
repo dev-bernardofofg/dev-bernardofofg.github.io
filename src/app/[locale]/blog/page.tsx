@@ -11,7 +11,7 @@ export async function generateMetadata({
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: 'blog' });
 	return {
-		title: `${t('title')} — Bernardo Filipe`,
+		title: `${t('title')}, Bernardo Filipe`,
 		description: t('description'),
 	};
 }
@@ -26,11 +26,11 @@ export default async function BlogPage({
 	const t = await getTranslations('blog');
 
 	return (
-		<div className="mx-auto w-full max-w-[880px] animate-page-in px-6 pt-14 md:px-8">
-			<h1 className="font-extrabold text-[34px] text-foreground tracking-[-0.03em] md:text-[42px]">
+		<div className="page-width pt-10 md:pt-14">
+			<h1 className="text-balance font-display text-[40px] leading-[1.12] tracking-[-0.015em] md:text-[60px]">
 				{t('title')}
 			</h1>
-			<p className="mt-2.5 max-w-[560px] text-[16px] text-secondary leading-[1.6]">
+			<p className="mt-5 max-w-[700px] text-[19px] text-secondary leading-[1.6] md:text-[21px]">
 				{t('description')}
 			</p>
 			<Suspense>

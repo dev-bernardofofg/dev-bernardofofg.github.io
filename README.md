@@ -1,40 +1,46 @@
-# bernardo.dev\_
+# bf.
 
-Portfólio pessoal de Bernardo Filipe — design "Aurora": tema claro com glassmorphism, variante dark, gradiente `#F05353 → #F97316` e marca `bf_`.
+Portfólio pessoal de Bernardo Filipe, desenvolvedor full-stack. A marca é um fio: ele desenha a tela, passa pela trajetória e chega ao banco.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack) + React 19 + TypeScript
-- **TailwindCSS v4** — tokens do design system como CSS variables em `globals.css`
-- **next-intl** — UI em pt-BR/en/es via cookie (sem rotas por locale); conteúdo de posts e projetos é pt-only
-- **Shiki** — syntax highlighting server-side nos code blocks do blog
-- **Playwright** — smoke tests e2e
-- **Biome** — lint/format, com husky + lint-staged
+- **Next.js 16** (App Router, Turbopack), React 19 e TypeScript
+- **Tailwind CSS v4**, com as cores e fontes da marca em `src/app/globals.css`
+- **next-intl**: pt-BR sem prefixo, `/en` e `/es`
+- **MDX** para anotações e projetos, em `content/`
+- **Shiki** para o código, com tema próprio em `src/lib/code-theme.ts`
+- **Playwright** (testes e2e) e **Biome** (lint e formatação), com husky e lint-staged
 
-## Estrutura
+## Onde fica cada coisa
 
 ```
+content/
+  posts/<slug>.<idioma>.mdx      # anotações
+  projects/<slug>.<idioma>.mdx   # projetos (hidden: true guarda sem publicar)
 src/
-  lib/data.ts          # camada de dados única (perfil, stack, posts, projetos)
-  lib/site.ts          # URL canônica (NEXT_PUBLIC_SITE_URL)
-  app/
-    page.tsx           # home: hero, stack, blog preview, projetos, sobre, contato
-    blog/              # lista com filtros + /blog/[slug]
-    projetos/          # grid + /projetos/[slug] (estudos de caso)
-    _components/       # componentes do design Aurora
-    sitemap.ts         # sitemap gerado do data layer
-    robots.ts
+  i18n/messages/                 # textos da interface nos três idiomas
+  lib/data.ts                    # perfil e anotações escolhidas para a home
+  lib/career.ts                  # trajetória
+  app/globals.css                # cores, fontes, trama e movimento
+  app/_components/thread.tsx     # os trechos do fio
 ```
 
-Conteúdo vive em `src/lib/data.ts` — tipado, sem CMS. Quando houver backend, os tipos viram o contrato da API.
+Depois de mexer em `content/`, rode `pnpm content:build` (o build já faz isso).
+
+## Regras do visual
+
+- Tema escuro único. A trama (`public/trama.svg`) fica só no fundo da página e no menu.
+- Um botão cheio por seção; os outros são contorno.
+- O fio desenha com a rolagem, em CSS puro. O parallax fica só na home e nunca desloca o fio.
+- Com movimento reduzido, ou em navegador sem suporte, tudo aparece pronto.
 
 ## Rodando
 
 ```bash
 pnpm install
-pnpm dev          # dev server
+pnpm dev          # servidor local
 pnpm build        # build de produção
 pnpm lint         # biome
 pnpm typecheck    # tsc --noEmit
-pnpm test:e2e     # playwright (usa o dev server local)
+pnpm test:e2e     # playwright
 ```

@@ -1,3 +1,4 @@
+import { codeTheme } from '@/lib/code-theme';
 import { codeToHtml } from 'shiki';
 import { CodeBlock } from '../code-block';
 
@@ -19,8 +20,7 @@ export const Snippet = async ({ file, lang, children }: SnippetProps) => {
 	const code = typeof children === 'string' ? children : String(children);
 	const html = await codeToHtml(code.trim(), {
 		lang: inferLang(file, lang),
-		theme: 'one-dark-pro',
-		colorReplacements: { '#282c34': '#0f172a' },
+		theme: codeTheme,
 	});
 	return <CodeBlock file={file} code={code.trim()} html={html} />;
 };

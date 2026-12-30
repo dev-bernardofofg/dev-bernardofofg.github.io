@@ -3,6 +3,7 @@ import { RelatedPosts } from '@/app/_components/related-posts';
 import { type Locale, defaultLocale } from '@/i18n/config';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { filterToSlug } from '@/lib/category';
 import { getPostBody } from '@/lib/content';
 import { getPost, posts, profile } from '@/lib/data';
 import { localize } from '@/lib/i18n';
@@ -33,7 +34,7 @@ export async function generateMetadata({
 	const urls = localeUrls(path);
 	const postTitle = localize(post.title, locale);
 	const postExcerpt = localize(post.excerpt, locale);
-	const title = `${postTitle} — ${profile.name}`;
+	const title = `${postTitle}, ${profile.name}`;
 
 	return {
 		title,
@@ -82,7 +83,7 @@ export default async function PostPage({ params }: PostPageProps) {
 	};
 
 	return (
-		<article className="mx-auto w-full max-w-[760px] animate-page-in px-6 pt-12 md:px-8">
+		<article className="page-width pt-6 md:pt-10">
 			<ReadingProgress />
 			<script
 				type="application/ld+json"
@@ -91,35 +92,22 @@ export default async function PostPage({ params }: PostPageProps) {
 			/>
 			<Link
 				href="/blog"
-				className="glass-card inline-block rounded-full px-[18px] py-[9px] font-bold text-[13px] text-secondary backdrop-blur-[10px] transition-colors hover:bg-glass-strong hover:text-foreground"
+				className="inline-block py-2 text-[17px] text-thread-soft underline underline-offset-[5px] hover:text-foreground"
 			>
-				← {t('backToAll')}
+				{t('backToAll')}
 			</Link>
-			<div className="mt-7 flex items-baseline gap-2.5 font-mono text-[11.5px] text-faint">
-				<span className="font-semibold text-accent-a">{post.cat}</span>
-				<span>{displayDate}</span>
-				<span>·</span>
-				<span>
-					{post.min} {t('minRead')}
-				</span>
-			</div>
-			<h1 className="mt-3 font-extrabold text-[30px] text-foreground leading-[1.15] tracking-[-0.025em] md:text-[36px]">
+			<p className="mt-7 text-[17px] text-muted">
+				{displayDate}, {t(`categories.${filterToSlug(post.cat)}`)}, {post.min}{' '}
+				{t('minRead')}
+			</p>
+			<h1 className="mt-3 max-w-[900px] text-balance font-display text-[36px] leading-[1.15] tracking-[-0.015em] md:text-[56px]">
 				{localize(post.title, locale)}
 			</h1>
-			<div className="mt-5 mb-2 h-1 w-14 rounded-full accent-gradient" />
-			{body}
+			<p className="mt-5 max-w-[760px] text-[19px] text-secondary leading-[1.55] md:text-[22px]">
+				{localize(post.excerpt, locale)}
+			</p>
+			<div className="mt-8 max-w-[760px]">{body}</div>
 			<RelatedPosts current={post} />
-			<div className="mt-10 flex items-center justify-between border-foreground/10 border-t pt-[22px]">
-				<Link
-					href="/blog"
-					className="font-bold text-[14px] text-accent-a hover:text-accent-b"
-				>
-					← {t('backToBlog')}
-				</Link>
-				<span className="font-mono text-[12px] text-faint">
-					{profile.name} · {displayDate}
-				</span>
-			</div>
 		</article>
 	);
 }

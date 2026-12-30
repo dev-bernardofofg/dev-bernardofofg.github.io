@@ -4,21 +4,45 @@ test.describe('routes render', () => {
 	test('home', async ({ page }) => {
 		await page.goto('/');
 		await expect(page.getByRole('heading', { level: 1 })).toContainText(
-			'Full-stack',
+			'Comecei pela tela.',
 		);
-		await expect(page.locator('#stack')).toBeVisible();
-		await expect(page.locator('#sobre')).toBeVisible();
-		await expect(page.locator('#contato')).toBeVisible();
+		for (const id of ['trajetoria', 'projetos', 'notas', 'contato']) {
+			await expect(page.locator(`#${id}`)).toBeVisible();
+		}
+	});
+
+	test('career only shows up after scrolling', async ({ page }) => {
+		await page.goto('/');
+		const title = page.getByRole('heading', { name: 'Por onde passei' });
+		await expect(title).not.toBeInViewport();
+		await page
+			.getByRole('navigation', { name: 'Principal' })
+			.getByRole('link', { name: 'trajetória' })
+			.click();
+		await expect(title).toBeInViewport();
+	});
+
+	test('removed projects are gone and old links go to the list', async ({
+		page,
+	}) => {
+		for (const locale of ['', '/en', '/es']) {
+			await page.goto(`${locale || '/'}`);
+			await expect(page.locator('main')).not.toContainText(/fortuba|alvo/i);
+			await page.goto(`${locale}/projetos/fortuba`);
+			await expect(page).toHaveURL(new RegExp(`${locale}/projetos$`));
+		}
 	});
 
 	test('blog lists posts and filters by category', async ({ page }) => {
 		await page.goto('/blog');
-		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blog');
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+			'Anotações',
+		);
 		const posts = page.locator('a[href^="/blog/"]');
 		await expect(posts.first()).toBeVisible();
 		const total = await posts.count();
 
-		await page.getByRole('button', { name: 'til' }).click();
+		await page.getByRole('button', { name: 'aprendi hoje' }).click();
 		await expect(page).toHaveURL(/\?cat=til/);
 		await expect(posts.first()).toBeVisible();
 		expect(await posts.count()).toBeLessThan(total);
@@ -28,17 +52,17 @@ test.describe('routes render', () => {
 		await page.goto('/blog?cat=deep-dive');
 		const posts = page.locator('a[href^="/blog/"]');
 		await expect(posts.first()).toBeVisible();
-		for (const cat of await page
-			.locator('span.text-accent-a', { hasText: /DEEP DIVE|PATTERN|TIL/ })
-			.allTextContents()) {
-			expect(cat).toBe('DEEP DIVE');
+		for (const cat of await page.locator('[data-category]').allTextContents()) {
+			expect(cat).toBe('mergulho');
 		}
 	});
 
 	test('post opens with highlighted code', async ({ page }) => {
 		await page.goto('/blog/zod');
 		await expect(page.getByRole('heading', { level: 1 })).toContainText('Zod');
-		await expect(page.locator('.code-highlight pre').first()).toBeVisible();
+		const code = page.locator('.code-highlight pre').first();
+		await expect(code).toContainText('z.object');
+		expect(await code.innerText()).toMatch(/^ {2}\S/m);
 	});
 
 	test('projects list and case study open', async ({ page }) => {
@@ -57,25 +81,27 @@ test.describe('locales', () => {
 	test('english home renders translated nav and content', async ({ page }) => {
 		await page.goto('/en');
 		await expect(page.getByRole('heading', { level: 1 })).toContainText(
-			'Full-stack',
+			'I started at the screen',
 		);
 		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 		await expect(
-			page.getByRole('navigation').getByRole('link', { name: 'Projects' }),
+			page.getByRole('navigation').getByRole('link', { name: 'projects' }),
 		).toBeVisible();
-		await expect(page.locator('#sobre')).toContainText(/full-stack developer/i);
+		await expect(page.locator('#inicio')).toContainText(
+			/full-stack developer/i,
+		);
 	});
 
 	test('spanish home renders translated nav and content', async ({ page }) => {
 		await page.goto('/es');
 		await expect(page.getByRole('heading', { level: 1 })).toContainText(
-			'Full-stack',
+			'Empecé por la pantalla',
 		);
 		await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 		await expect(
-			page.getByRole('navigation').getByRole('link', { name: 'Proyectos' }),
+			page.getByRole('navigation').getByRole('link', { name: 'proyectos' }),
 		).toBeVisible();
-		await expect(page.locator('#sobre')).toContainText(/desarrollador/i);
+		await expect(page.locator('#inicio')).toContainText(/desarrollador/i);
 	});
 
 	test('english post slug renders translated title', async ({ page }) => {
@@ -94,13 +120,15 @@ test.describe('locales', () => {
 	});
 });
 
-test('theme toggle switches dark mode', async ({ page }) => {
-	await page.goto('/');
-	const html = page.locator('html');
-	const wasDark = await html.evaluate((el) => el.classList.contains('dark'));
-
-	await page.getByRole('button', { name: /tema|theme/i }).click();
-	await expect(html).toHaveClass(wasDark ? /^(?!.*dark).*$/ : /dark/);
+test('language links keep the page and the filter', async ({ page }) => {
+	await page.goto('/blog?cat=til');
+	await page
+		.getByRole('banner')
+		.getByRole('navigation', { name: 'Idioma' })
+		.getByRole('link', { name: 'en' })
+		.click();
+	await expect(page).toHaveURL(/\/en\/blog\?cat=til/);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 test('sitemap and robots respond', async ({ request }) => {

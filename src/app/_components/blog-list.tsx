@@ -1,17 +1,17 @@
 'use client';
 
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import {
+	type CategoryFilter,
+	filterToSlug,
+	slugToFilter,
+} from '@/lib/category';
 import { posts } from '@/lib/data';
 import { localize } from '@/lib/i18n';
 import { formatDate } from '@/lib/utils';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import {
-	type CategoryFilter,
-	CategoryFilters,
-	filterToSlug,
-	slugToFilter,
-} from './category-filters';
+import { CategoryFilters } from './category-filters';
 
 export const BlogList = () => {
 	const t = useTranslations('blog');
@@ -32,41 +32,33 @@ export const BlogList = () => {
 
 	return (
 		<>
-			<div className="mt-6">
+			<div className="mt-8">
 				<CategoryFilters value={filter} onChange={setFilter} />
 			</div>
-			<div className="mt-7 flex flex-col gap-3">
+			<ul className="mt-6 max-w-[860px] divide-y divide-line">
 				{filtered.map((post) => (
-					<Link
-						key={post.id}
-						href={`/blog/${post.id}`}
-						className="glass-card hover:-translate-y-0.5 block rounded-[20px] px-7 py-6 shadow-card transition-[transform,box-shadow] duration-150 hover:shadow-card-hover"
-					>
-						<div className="flex items-baseline gap-2.5 font-mono text-[11px] text-faint">
-							<span className="font-semibold text-accent-a">{post.cat}</span>
-							<span>{formatDate(post.dateIso, locale)}</span>
-							<span>·</span>
-							<span>
-								{post.min} {t('min')}
+					<li key={post.id} className="py-8">
+						<p className="text-[16px] text-muted">
+							{formatDate(post.dateIso, locale)},{' '}
+							<span data-category>
+								{t(`categories.${filterToSlug(post.cat)}`)}
 							</span>
-						</div>
-						<div className="mt-2 font-extrabold text-[20px] text-foreground tracking-[-0.015em]">
-							{localize(post.title, locale)}
-						</div>
-						<div className="mt-1.5 text-[14.5px] text-secondary leading-[1.6]">
+							, {post.min} {t('min')}
+						</p>
+						<h2 className="mt-2 text-balance font-display text-[26px] leading-[1.25] md:text-[34px]">
+							<Link
+								href={`/blog/${post.id}`}
+								className="hover:text-thread-soft"
+							>
+								{localize(post.title, locale)}
+							</Link>
+						</h2>
+						<p className="mt-3 max-w-[700px] text-[18px] text-secondary leading-[1.6]">
 							{localize(post.excerpt, locale)}
-						</div>
-						{post.teaser && (
-							<div className="mt-3.5 overflow-x-auto whitespace-pre rounded-[14px] bg-code px-[18px] py-3.5 font-mono text-[12.5px] text-code-text leading-[1.8]">
-								{post.teaser}
-							</div>
-						)}
-						<div className="mt-3.5 font-bold text-[13px] text-accent-a">
-							{t('readPost')} →
-						</div>
-					</Link>
+						</p>
+					</li>
 				))}
-			</div>
+			</ul>
 		</>
 	);
 };

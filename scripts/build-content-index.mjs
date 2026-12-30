@@ -98,6 +98,8 @@ const buildProjects = () => {
 		const def = bySlug.get(defaultLocale);
 		if (!def) throw new Error(`Missing ${defaultLocale} MDX for project "${slug}"`);
 		const d = def.data;
+		// `hidden: true` guarda o texto no repositório sem publicar o projeto.
+		if (d.hidden) continue;
 		const defRepos = Array.isArray(d.repos) ? d.repos : [];
 		const repos = defRepos.map((repo, index) => ({
 			url: required(repo.url, `${slug}.repos[${index}].url`),

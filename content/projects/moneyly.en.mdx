@@ -10,11 +10,11 @@ repos:
   - label: Back on GitHub ↗
 ---
 
-## PROBLEM
+## The problem
 
 Personal finance scattered across spreadsheets: no consolidated view, no budget alerts and no incentive to stick to savings goals.
 
-## ARCHITECTURE DECISIONS
+## What I decided
 
 Front in Next.js and API in Express with Drizzle over PostgreSQL, in separate repos. The contract lives in Zod schemas: they generate the OpenAPI spec and, from it, kubb and orval generate the typed hooks the front consumes — change the schema and the front breaks at compile-time, not in production. TanStack Query handles cache and invalidation.
 
@@ -27,6 +27,6 @@ Front in Next.js and API in Express with Drizzle over PostgreSQL, in separate re
 });`}
 </Snippet>
 
-## RESULT
+## How it turned out
 
 Full app in production: monthly dashboard, transactions tracked by category, budgets with progress and savings goals.

@@ -30,7 +30,7 @@ export const ReadingProgress = () => {
 			className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]"
 		>
 			<div
-				className="h-full origin-left accent-gradient transition-transform duration-75"
+				className="h-full origin-left bg-thread transition-transform duration-75"
 				style={{ transform: `scaleX(${progress / 100})` }}
 			/>
 		</div>

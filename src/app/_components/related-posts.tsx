@@ -23,30 +23,20 @@ export const RelatedPosts = async ({ current, limit = 2 }: Props) => {
 	const t = await getTranslations('blog');
 
 	return (
-		<aside className="mt-12">
-			<h2 className="font-extrabold font-mono text-[13px] text-accent-a tracking-[0.12em]">
-				{t('relatedTitle')}
-			</h2>
-			<div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+		<aside className="mt-20 md:mt-[104px]">
+			<h2 className="text-[16px] text-muted">{t('relatedTitle')}</h2>
+			<ul className="mt-2.5 flex flex-wrap gap-x-[72px] gap-y-6">
 				{related.map((post) => (
-					<Link
-						key={post.id}
-						href={`/blog/${post.id}`}
-						className="glass-card block rounded-2xl px-5 py-4 transition-colors hover:bg-glass-strong"
-					>
-						<div className="flex items-baseline gap-2 font-mono text-[11px] text-faint">
-							<span className="font-semibold text-accent-a">{post.cat}</span>
-							<span>·</span>
-							<span>
-								{post.min} {t('min')}
-							</span>
-						</div>
-						<div className="mt-1.5 font-bold text-[15px] text-foreground leading-[1.3]">
+					<li key={post.id} className="flex-[1_1_360px]">
+						<Link
+							href={`/blog/${post.id}`}
+							className="font-display text-[24px] leading-[1.3] hover:text-thread-soft md:text-[28px]"
+						>
 							{localize(post.title, locale)}
-						</div>
-					</Link>
+						</Link>
+					</li>
 				))}
-			</div>
+			</ul>
 		</aside>
 	);
 };

@@ -1,5 +1,5 @@
 export const Callout = ({ children }: { children: React.ReactNode }) => (
-	<div className="glass-card mt-[22px] rounded-xl border-l-[3px] border-l-accent-a px-[22px] py-4 text-[15px] text-secondary leading-[1.65]">
+	<aside className="mt-10 max-w-[680px] font-display text-[23px] leading-[1.45] md:text-[27px] [&_p]:mt-0 [&_p]:text-[length:inherit] [&_p]:leading-[inherit]">
 		{children}
-	</div>
+	</aside>
 );

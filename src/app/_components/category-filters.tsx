@@ -1,26 +1,12 @@
 'use client';
 
-import type { PostCategory } from '@/lib/data';
+import {
+	type CategoryFilter,
+	categoryFilters,
+	filterToSlug,
+} from '@/lib/category';
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
-
-export type CategoryFilter = 'ALL' | PostCategory;
-
-export const categoryFilters: CategoryFilter[] = [
-	'ALL',
-	'PATTERN',
-	'DEEP DIVE',
-	'TIL',
-];
-
-export const filterToSlug = (filter: CategoryFilter) =>
-	filter.toLowerCase().replace(' ', '-');
-
-export const slugToFilter = (slug: string | null): CategoryFilter => {
-	if (!slug) return 'ALL';
-	const match = categoryFilters.find((f) => filterToSlug(f) === slug);
-	return match ?? 'ALL';
-};
 
 type CategoryFiltersProps = {
 	value: CategoryFilter;
@@ -31,22 +17,25 @@ export const CategoryFilters = ({ value, onChange }: CategoryFiltersProps) => {
 	const t = useTranslations('blog');
 
 	return (
-		<div className="flex flex-wrap gap-1.5">
+		<div className="flex flex-wrap gap-2.5">
 			{categoryFilters.map((filter) => {
 				const active = value === filter;
 				return (
 					<button
 						key={filter}
 						type="button"
+						aria-pressed={active}
 						onClick={() => onChange(filter)}
 						className={cn(
-							'cursor-pointer rounded-full border px-3.5 py-[7px] font-medium font-mono text-[11.5px] transition-colors hover:border-faint',
+							'min-h-11 cursor-pointer rounded-fold border-2 px-4 py-2 font-bold text-[16px] transition-colors',
 							active
 								? 'border-foreground bg-foreground text-background'
-								: 'border-glass-border bg-glass text-muted',
+								: 'border-outline text-foreground hover:border-foreground',
 						)}
 					>
-						{filter === 'ALL' ? t('filterAll') : filter.toLowerCase()}
+						{filter === 'ALL'
+							? t('filterAll')
+							: t(`categories.${filterToSlug(filter)}`)}
 					</button>
 				);
 			})}

@@ -1,80 +1,78 @@
 {
+	"meta": {
+		"title": "Bernardo Filipe, desarrollador full-stack",
+		"description": "Empecé por la pantalla y fui tirando del hilo hasta la base de datos. Mi trayectoria, mis proyectos y lo que anoté en el camino."
+	},
 	"nav": {
-		"home": "Inicio",
-		"blog": "Blog",
-		"projects": "Proyectos",
-		"about": "Sobre mí",
-		"contact": "Contacto",
-		"toggleTheme": "Cambiar tema"
+		"main": "Principal",
+		"home": "Bernardo Filipe, inicio",
+		"career": "trayectoria",
+		"projects": "proyectos",
+		"notes": "notas",
+		"contact": "contacto",
+		"language": "Idioma"
 	},
 	"hero": {
-		"available": "Disponible para proyectos",
-		"title": "Full-stack especializado en front-end, con código limpio y <highlight>alto rendimiento.</highlight>",
-		"description": "React, Next.js y TypeScript en producción — del componente al deploy. Soy Bernardo: entrego experiencias digitales de alta calidad y escribo sobre las decisiones en el camino.",
+		"line1": "Empecé por la pantalla",
+		"line2": "y fui tirando del hilo",
+		"line3": "hasta la base de datos.",
+		"role": "desarrollador <mark>full-stack</mark>",
 		"viewProjects": "Ver proyectos",
-		"readBlog": "Leer el blog",
-		"downloadCv": "Descargar CV"
+		"downloadCv": "Descargar CV",
+		"drawing": "Una sola línea dibuja una pantalla, baja, hace un lazo y dibuja una base de datos"
 	},
-	"about": {
-		"title": "Sobre mí"
-	},
-	"stack": {
-		"title": "Stack en producción",
-		"subtitle": "dominio medido por uso real, no por badges"
+	"career": {
+		"title": "Por dónde pasé"
 	},
 	"blog": {
-		"title": "Blog",
-		"description": "Curiosidades de desarrollo, patrones de código y buenas prácticas — con los snippets que prueban el punto.",
-		"viewAll": "ver todos",
-		"continueReading": "seguir leyendo",
-		"readPost": "leer post",
 		"filterAll": "todo",
 		"min": "min",
 		"minRead": "min de lectura",
-		"backToAll": "todos los posts",
-		"backToBlog": "volver al blog",
-		"relatedTitle": "LEE TAMBIÉN",
 		"copy": "copiar",
-		"copied": "✓ copiado"
+		"title": "Notas",
+		"description": "Bugs que me mordieron, patrones que se quedaron y cosas pequeñas que me habría gustado saber antes.",
+		"homeTitle": "Lo que aprendí en el camino",
+		"viewAll": "Ver todas las notas",
+		"backToAll": "Todas las notas",
+		"relatedTitle": "Tirando del mismo hilo",
+		"copied": "copiado",
+		"categories": {
+			"pattern": "patrón",
+			"deep-dive": "a fondo",
+			"til": "aprendí hoy"
+		}
 	},
 	"projects": {
 		"title": "Proyectos",
-		"selectedTitle": "Proyectos seleccionados",
-		"description": "Lo que construí, con el contexto técnico: problema, decisiones de arquitectura y resultado.",
-		"viewAll": "ver todos",
-		"caseStudy": "caso de estudio",
-		"caseStudyLabel": "CASO DE ESTUDIO",
-		"backToAll": "todos los proyectos",
-		"back": "volver",
-		"problem": "PROBLEMA",
-		"decision": "DECISIÓN",
-		"result": "RESULTADO"
+		"homeTitle": "Lo que construí, de la base de datos a la pantalla",
+		"description": "Lo que construí, con el problema, las decisiones y el resultado.",
+		"seeHow": "Ver cómo se hizo",
+		"openApp": "Abrir la app",
+		"backToAll": "Todos los proyectos",
+		"moneyly": {
+			"status": "Producto propio, en línea",
+			"summary": "¿Cuánto puedo gastar todavía hasta el próximo sueldo? La app entera existe para responder eso con un solo número.",
+			"phone": "Pantalla inicial de Moneyly con el saldo libre, datos de ejemplo"
+		}
 	},
 	"contact": {
-		"title": "¿Hablamos sobre tu producto?",
-		"description": "Abierto a nuevas oportunidades, proyectos y buenas discusiones técnicas. Respondo en 24h.",
-		"copied": "✓ ¡copiado!",
-		"cv": "CV"
+		"title": "¿Tienes un hilo suelto? Escríbeme.",
+		"email": "Enviar un correo"
 	},
 	"footer": {
-		"madeBy": "Hecho por Bernardo Filipe • {year}"
-	},
-	"languageSwitcher": {
-		"open": "Cambiar idioma — actual: {language}",
-		"close": "Cerrar menú de idiomas"
+		"cv": "CV (PDF)"
 	},
 	"errors": {
 		"notFound": {
-			"title": "Página no encontrada",
-			"description": "La ruta no existe o fue movida. Vuelve al inicio o echa un vistazo al blog.",
+			"title": "Este hilo no lleva a ninguna parte.",
+			"description": "La página cambió de lugar o nunca existió (error 404).",
 			"home": "Volver al inicio",
-			"blog": "Ir al blog"
+			"blog": "Leer las notas"
 		},
 		"error": {
-			"label": "ERROR",
-			"title": "Algo salió mal",
-			"description": "Ocurrió un fallo inesperado al renderizar esta página. Puedes intentarlo de nuevo o volver al inicio.",
-			"retry": "Reintentar",
+			"title": "El hilo se rompió aquí.",
+			"description": "Algo falló al armar esta página. Inténtalo de nuevo o vuelve al inicio.",
+			"retry": "Intentar de nuevo",
 			"home": "Volver al inicio"
 		}
 	}

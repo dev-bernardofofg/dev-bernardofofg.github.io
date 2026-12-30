@@ -1,3 +1,4 @@
+import { buttonClass } from '@/app/_components/button-class';
 import { Link } from '@/i18n/navigation';
 import { projects } from '@/lib/data';
 import { localize } from '@/lib/i18n';
@@ -12,7 +13,7 @@ export async function generateMetadata({
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: 'projects' });
 	return {
-		title: `${t('title')} — Bernardo Filipe`,
+		title: `${t('title')}, Bernardo Filipe`,
 		description: t('description'),
 	};
 }
@@ -27,47 +28,42 @@ export default async function ProjectsPage({
 	const t = await getTranslations('projects');
 
 	return (
-		<div className="mx-auto w-full max-w-[980px] animate-page-in px-6 pt-14 md:px-8">
-			<h1 className="font-extrabold text-[34px] text-foreground tracking-[-0.03em] md:text-[42px]">
+		<div className="page-width pt-10 md:pt-14">
+			<h1 className="text-balance font-display text-[40px] leading-[1.12] tracking-[-0.015em] md:text-[60px]">
 				{t('title')}
 			</h1>
-			<p className="mt-2.5 max-w-[560px] text-[16px] text-secondary leading-[1.6]">
+			<p className="mt-5 max-w-[700px] text-[19px] text-secondary leading-[1.6] md:text-[21px]">
 				{t('description')}
 			</p>
-			<div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
+			<ul className="mt-10 divide-y divide-line border-line border-y">
 				{projects.map((project) => (
-					<Link
+					<li
 						key={project.id}
-						href={`/projetos/${project.id}`}
-						className="glass-card hover:-translate-y-0.5 flex flex-col rounded-[20px] px-7 py-[26px] shadow-card transition-[transform,box-shadow] duration-150 hover:shadow-card-hover"
+						className="flex flex-wrap items-center gap-x-12 gap-y-3 py-7"
 					>
-						<div className="flex items-baseline justify-between">
-							<span className="font-extrabold text-[20px] text-foreground tracking-[-0.015em]">
+						<div className="flex-[0_1_270px]">
+							<h2 className="font-display text-[30px] leading-[1.2]">
 								{project.name}
-							</span>
-							<span className="font-mono text-[11px] text-accent-a">
-								{project.year}
-							</span>
+							</h2>
+							<p className="mt-1 text-[16px] text-muted">{project.year}</p>
 						</div>
-						<div className="mt-1.5 flex-1 text-[14px] text-secondary leading-[1.6]">
-							{localize(project.summary, locale)}
+						<div className="flex-[2_1_400px]">
+							<p className="text-[19px] text-secondary leading-[1.6]">
+								{localize(project.summary, locale)}
+							</p>
+							<p className="mt-2 text-[16px] text-muted">
+								{project.tags.join(', ')}
+							</p>
 						</div>
-						<div className="mt-4 flex flex-wrap gap-1.5">
-							{project.tags.map((tag) => (
-								<span
-									key={tag}
-									className="rounded-full bg-tag px-2.5 py-1 font-mono text-[10.5px] text-secondary"
-								>
-									{tag}
-								</span>
-							))}
-						</div>
-						<div className="mt-4 font-bold text-[13px] text-accent-a">
-							{t('caseStudy')} →
-						</div>
-					</Link>
+						<Link
+							href={`/projetos/${project.id}`}
+							className={buttonClass('outline')}
+						>
+							{t('seeHow')}
+						</Link>
+					</li>
 				))}
-			</div>
+			</ul>
 		</div>
 	);
 }
