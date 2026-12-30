@@ -93,6 +93,27 @@ test.describe('routes render', () => {
 			page.locator('a[href*="github.com/dev-bernardofofg/moneyly-back"]'),
 		).toBeVisible();
 	});
+
+	test('moneyly tells the case with real code and a way onward', async ({
+		page,
+	}) => {
+		for (const locale of ['', '/en', '/es']) {
+			await page.goto(`${locale}/projetos/moneyly`);
+			await expect(page.locator('article h2')).toHaveCount(5);
+			const terms = page.locator('.code-highlight .code-term');
+			await expect(terms).toHaveText([
+				'openingBalance',
+				'accountsBalance',
+				'total',
+			]);
+			await expect(
+				page.locator(`article nav a[href="${locale}/projetos/fideliza"]`),
+			).toBeVisible();
+			await expect(
+				page.locator(`article nav a[href="${locale}/blog/zod"]`),
+			).toBeVisible();
+		}
+	});
 });
 
 test.describe('locales', () => {
@@ -134,7 +155,7 @@ test.describe('locales', () => {
 		await page.goto('/es/projetos/moneyly');
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Moneyly');
 		await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-		await expect(page.locator('article')).toContainText(/gestión/i);
+		await expect(page.locator('article')).toContainText(/próximo sueldo/i);
 	});
 });
 

@@ -76,11 +76,22 @@
 
 .code-highlight pre {
 	margin: 0;
-	padding: 22px 26px;
+	padding: 16px;
 	overflow-x: auto;
 	font-family: var(--font-mono);
-	font-size: 16px;
+	font-size: 14px;
 	line-height: 1.8;
+
+	@media (width >= 40rem) {
+		padding: 22px 26px;
+		font-size: 16px;
+	}
+}
+
+.code-highlight .code-term,
+.code-highlight .code-term * {
+	/* vence a cor inline que o Shiki põe em cada token */
+	color: var(--color-thread-soft) !important;
 }
 
 /* Movimento: só CSS, ligado à rolagem. Sem suporte ou com movimento reduzido,

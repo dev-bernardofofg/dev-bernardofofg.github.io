@@ -48,7 +48,6 @@
 		"description": "What I built, with the problem, the decisions and the result.",
 		"seeHow": "See how it was made",
 		"openApp": "Open the app",
-		"backToAll": "All projects",
 		"moneyly": {
 			"status": "My own product, live",
 			"summary": "How much can I still spend before the next paycheck? The whole app exists to answer that with a single number.",
@@ -57,7 +56,11 @@
 		"fideliza": {
 			"status": "Freelance, since Oct 2026",
 			"summary": "A CRM for the iGaming market, from the customer profile to the report. I work on the automation rules, the pop-ups and the inbox."
-		}
+		},
+		"next": "Next project",
+		"wroteAbout": "I wrote about this",
+		"orNotes": "Or see what I write down",
+		"keepGoing": "Keep going"
 	},
 	"contact": {
 		"title": "Got a loose thread? Write to me.",

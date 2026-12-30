@@ -2,11 +2,15 @@ import { cn } from '@/lib/utils';
 
 // O fio que desce pela lateral. Cada linha da grade desenha um trecho, e todo
 // trecho começa e termina no mesmo x, para o próximo continuar sem emenda.
-export type ThreadShape = 'straight' | 'loop' | 'join' | 'end';
+export type ThreadShape = 'straight' | 'loop' | 'loose' | 'join' | 'end';
 
-type Strand = { d: string; light?: boolean };
+type Strand = { d: string; light?: boolean; dotted?: boolean };
 
 const wide: Record<ThreadShape, Strand[]> = {
+	loose: [
+		{ d: 'M36 0C36 24 30 40 36 60S36 84 36 100' },
+		{ d: 'M36 26C40 44 60 40 68 52S84 58 98 57', light: true, dotted: true },
+	],
 	straight: [{ d: 'M36 0C36 30 58 34 54 58S36 80 36 100' }],
 	loop: [{ d: 'M36 0C36 22 40 40 58 42S72 20 56 18S30 44 32 62S36 84 36 100' }],
 	join: [
@@ -19,6 +23,10 @@ const wide: Record<ThreadShape, Strand[]> = {
 // Em tela estreita a linha é alta demais para esticar o laço: ele ocupa os
 // primeiros 120px e um trecho reto completa o resto.
 const narrow: Record<Exclude<ThreadShape, 'straight'>, Strand[]> = {
+	loose: [
+		{ d: 'M13 0C13 30 10 44 13 62S13 100 13 120' },
+		{ d: 'M13 26C14 44 23 40 26 50S30 57 35 56', light: true, dotted: true },
+	],
 	loop: [
 		{ d: 'M13 0C13 30 16 46 24 46S33 26 23 26S10 48 11 72S13 104 13 120' },
 	],
@@ -45,7 +53,7 @@ export const Strands = ({ strands, viewBox, className }: StrandsProps) => (
 		preserveAspectRatio="none"
 		className={className}
 	>
-		{strands.map(({ d, light }) => (
+		{strands.map(({ d, light, dotted }) => (
 			<path
 				key={d}
 				d={d}
@@ -53,6 +61,7 @@ export const Strands = ({ strands, viewBox, className }: StrandsProps) => (
 				stroke={light ? 'var(--color-foreground)' : 'var(--color-thread)'}
 				strokeWidth="3.5"
 				strokeLinecap="round"
+				strokeDasharray={dotted ? '1 10' : undefined}
 				vectorEffect="non-scaling-stroke"
 			/>
 		))}
@@ -81,7 +90,7 @@ const Thread = ({ shape }: { shape: ThreadShape }) => (
 				className={cn(base, 'top-0 h-[min(120px,100%)] lg:hidden')}
 			/>
 		)}
-		{(shape === 'loop' || shape === 'join') && (
+		{shape !== 'straight' && shape !== 'end' && (
 			<Strands
 				strands={narrowStraight}
 				viewBox="0 0 36 100"

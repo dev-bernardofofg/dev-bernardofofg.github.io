@@ -2,34 +2,115 @@
 locale: pt-BR
 name: Moneyly
 year: '2025'
+kind: produto próprio
 link: https://moneyly-front.vercel.app/
+linkLabel: Abrir o app
 tags: [Next.js, TypeScript, TailwindCSS, TanStack Query, Express, Drizzle ORM, PostgreSQL]
-linkLabel: Ver projeto ao vivo ↗
-summary: 'Aplicação completa de gestão financeira pessoal: dashboard inteligente, transações, orçamentos e metas de poupança.'
+relatedPost: zod
+summary: "Quanto ainda dá pra gastar até o próximo salário? O app inteiro existe para responder isso com um número só."
 repos:
-  - url: https://github.com/dev-bernardofofg/moneyly-front
-    label: Front no GitHub ↗
   - url: https://github.com/dev-bernardofofg/moneyly-back
-    label: Back no GitHub ↗
+    label: Ver o código
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="loose">
 
 ## O problema
 
-Gestão financeira pessoal espalhada em planilhas: sem visão consolidada, sem alertas de orçamento e nenhum incentivo para manter metas de poupança.
+O dinheiro vivia espalhado em planilhas: sem visão do todo, sem aviso de orçamento estourando e sem nada que ajudasse a manter uma meta.
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
 
 ## O que eu decidi
 
-Front em Next.js e API em Express com Drizzle sobre PostgreSQL, em repositórios separados. O contrato vive nos schemas Zod: eles geram a spec OpenAPI e, a partir dela, kubb e orval geram os hooks tipados que o front consome — mudou o schema, o front quebra em compile-time, não em produção. TanStack Query cuida do cache e da invalidação.
+Um número na frente de todos: o Saldo Livre. É o que tem na conta, mais o que ainda entra, menos o que já tem dono.
 
-<Snippet file="db/schema.ts" lang="ts">
-{`export const transactions = pgTable('transactions', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  amount: numeric('amount').notNull(),
-  categoryId: uuid('category_id').references(() => categories.id),
-  occurredAt: timestamp('occurred_at').notNull(),
-});`}
+E um contrato só entre os dois lados. O schema Zod gera o OpenAPI, e dele saem os hooks do front. Mudou aqui, o erro aparece na compilação.
+
+Deixei de fora a conexão direta com o banco, por Open Finance. Eu não tinha confiança na segurança para pôr algo assim no ar.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+## O Saldo Livre, do banco à tela
+
+<Step title="No banco">
+
+Dinheiro em centavos, número inteiro. Com casa decimal, uma hora a conta não fecha.
+
+<Snippet file="infra/db/schema.ts" lang="ts" highlight="openingBalance">
+{`export const accounts = pgTable('accounts', {
+  // ...
+  openingBalance: integer('opening_balance')
+    .default(0).notNull(), // centavos
+  openingBalanceDate: timestamp('opening_balance_date'),`}
 </Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="Na regra">
+
+Uma função pura, fácil de testar: entram os valores, sai o saldo.
+
+<Snippet file="overview/helpers/free-balance.ts" lang="ts" highlight="accountsBalance">
+{`export const calculateFreeBalance = (
+  input: FreeBalanceInput
+): number =>
+  roundMoney(
+    input.accountsBalance
+      + input.otherIncome
+      - input.recurringExpense
+      - input.cardBills);`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="No contrato">
+
+O total sai tipado da API e chega tipado no front.
+
+<Snippet file="core/openapi/schemas.ts" lang="ts" highlight="total">
+{`'ForecastResponse',
+z.object({
+  freeBalance: z.object({
+    total: money,
+    until: isoDate,
+    confidence: z.enum(FORECAST_CONFIDENCES),`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="join">
 
 ## Como ficou
 
-App completo em produção: dashboard com visão mensal, controle de transações por categoria, orçamentos com progresso e metas de poupança.
+Está no ar, com transações por categoria, orçamentos com progresso e metas de poupança.
+
+Express, Drizzle e PostgreSQL atrás. Next.js e TanStack Query na frente.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+## O que eu faria diferente hoje
+
+Não faria tantas funcionalidades de uma vez. Montaria a partir das minhas dores do dia a dia, uma por uma. Quando passei a fazer assim, ajudou bastante.
+
+</ThreadRow>
+
+</ThreadGrid>

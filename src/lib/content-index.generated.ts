@@ -101,6 +101,11 @@ export const projectsIndex: Project[] = [
 		id: 'fideliza',
 		name: 'Fideliza',
 		year: '2026',
+		kind: {
+			'pt-BR': 'freela',
+			en: 'freelance',
+			es: 'freelance',
+		},
 		tags: ['React', 'MongoDB', 'Redis'],
 		summary: {
 			'pt-BR':
@@ -114,6 +119,12 @@ export const projectsIndex: Project[] = [
 		id: 'moneyly',
 		name: 'Moneyly',
 		year: '2025',
+		kind: {
+			'pt-BR': 'produto próprio',
+			en: 'my own product',
+			es: 'producto propio',
+		},
+		relatedPost: 'zod',
 		tags: [
 			'Next.js',
 			'TypeScript',
@@ -125,31 +136,23 @@ export const projectsIndex: Project[] = [
 		],
 		link: 'https://moneyly-front.vercel.app/',
 		linkLabel: {
-			'pt-BR': 'Ver projeto ao vivo ↗',
-			en: 'View live project ↗',
-			es: 'Ver proyecto en vivo ↗',
+			'pt-BR': 'Abrir o app',
+			en: 'Open the app',
+			es: 'Abrir la app',
 		},
 		summary: {
 			'pt-BR':
-				'Aplicação completa de gestão financeira pessoal: dashboard inteligente, transações, orçamentos e metas de poupança.',
-			en: 'Full personal finance app: smart dashboard, transactions, budgets and savings goals.',
-			es: 'Aplicación completa de gestión financiera personal: dashboard inteligente, transacciones, presupuestos y metas de ahorro.',
+				'Quanto ainda dá pra gastar até o próximo salário? O app inteiro existe para responder isso com um número só.',
+			en: 'How much can I still spend before the next paycheck? The whole app exists to answer that with a single number.',
+			es: '¿Cuánto puedo gastar todavía hasta el próximo sueldo? La app entera existe para responder eso con un solo número.',
 		},
 		repos: [
 			{
-				url: 'https://github.com/dev-bernardofofg/moneyly-front',
-				label: {
-					'pt-BR': 'Front no GitHub ↗',
-					en: 'Front on GitHub ↗',
-					es: 'Front en GitHub ↗',
-				},
-			},
-			{
 				url: 'https://github.com/dev-bernardofofg/moneyly-back',
 				label: {
-					'pt-BR': 'Back no GitHub ↗',
-					en: 'Back on GitHub ↗',
-					es: 'Back en GitHub ↗',
+					'pt-BR': 'Ver o código',
+					en: 'See the code',
+					es: 'Ver el código',
 				},
 			},
 		],

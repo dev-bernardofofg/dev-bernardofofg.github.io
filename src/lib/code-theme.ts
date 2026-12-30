@@ -1,6 +1,7 @@
 import type { ThemeRegistration } from 'shiki';
 
-// Código na paleta da marca: palavra-chave recua, texto e valores aparecem.
+// Código na paleta da marca: palavra-chave recua, texto e valores aparecem. O
+// coral fica só para o termo destacado (prop `highlight` do Snippet).
 export const codeTheme: ThemeRegistration = {
 	name: 'bf',
 	type: 'dark',
@@ -20,10 +21,6 @@ export const codeTheme: ThemeRegistration = {
 		{
 			scope: ['string', 'constant.numeric', 'constant.language'],
 			settings: { foreground: '#ffb59b' },
-		},
-		{
-			scope: ['entity.name.function', 'support.function'],
-			settings: { foreground: '#ff9470' },
 		},
 	],
 };

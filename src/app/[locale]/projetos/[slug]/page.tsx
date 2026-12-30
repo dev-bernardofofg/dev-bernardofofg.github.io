@@ -1,6 +1,7 @@
 import { buttonClass } from '@/app/_components/button-class';
+import { MoneylyPhone } from '@/app/_components/moneyly-phone';
+import { ProjectNext } from '@/app/_components/project-next';
 import { type Locale, defaultLocale } from '@/i18n/config';
-import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { getProjectBody } from '@/lib/content';
 import { getProject, profile, projects } from '@/lib/data';
@@ -63,45 +64,53 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
 	const t = await getTranslations('projects');
 	const body = await getProjectBody(project.id, locale);
-	const repos = (project.repos ?? []).filter(
-		(repo) => repo.url !== project.link,
-	);
+	const repos = project.repos ?? [];
 
 	return (
-		<article className="page-width pt-6 md:pt-10">
-			<Link
-				href="/projetos"
-				className="inline-block py-2 text-[17px] text-thread-soft underline underline-offset-[5px] hover:text-foreground"
-			>
-				{t('backToAll')}
-			</Link>
-			<p className="mt-7 text-[17px] text-muted">{project.year}</p>
-			<h1 className="mt-3 max-w-[900px] text-balance font-display text-[36px] leading-[1.15] tracking-[-0.015em] md:text-[56px]">
-				{project.name}
-			</h1>
-			<p className="mt-5 max-w-[700px] text-[19px] text-secondary leading-[1.6] md:text-[21px]">
-				{localize(project.summary, locale)}
-			</p>
-			<p className="mt-3 text-[16px] text-muted">{project.tags.join(', ')}</p>
-			<div className="mt-8">{body}</div>
-			{(project.link || repos.length > 0) && (
-				<div className="mt-12 flex flex-wrap gap-3.5">
-					{project.link && project.linkLabel && (
-						<a href={project.link} className={buttonClass('filled')}>
-							{localize(project.linkLabel, locale)}
-						</a>
+		<article className="page-width pt-7 md:pt-14">
+			<div className="flex flex-col gap-9 lg:flex-row lg:items-center lg:justify-between lg:gap-[72px]">
+				<div className="lg:max-w-[600px]">
+					<p className="text-[16px] text-muted md:text-[17px]">
+						{project.year}, {localize(project.kind, locale)}
+					</p>
+					<h1 className="mt-2 font-display text-[44px] leading-[1.12] tracking-[-0.015em] md:mt-3.5 md:text-[64px]">
+						{project.name}
+					</h1>
+					<p className="mt-3.5 max-w-[680px] text-[18px] text-secondary leading-[1.7] md:mt-5 md:text-[22px]">
+						{localize(project.summary, locale)}
+					</p>
+					{(project.link || repos.length > 0) && (
+						<div className="mt-6 flex gap-3 sm:gap-4 md:mt-9">
+							{project.link && project.linkLabel && (
+								<a
+									href={project.link}
+									className={buttonClass('filled', 'flex-1 sm:flex-none')}
+								>
+									{localize(project.linkLabel, locale)}
+								</a>
+							)}
+							{repos.map((repo) => (
+								<a
+									key={repo.url}
+									href={repo.url}
+									className={buttonClass('outline', 'flex-1 sm:flex-none')}
+								>
+									{localize(repo.label, locale)}
+								</a>
+							))}
+						</div>
 					)}
-					{repos.map((repo) => (
-						<a
-							key={repo.url}
-							href={repo.url}
-							className={buttonClass('outline')}
-						>
-							{localize(repo.label, locale)}
-						</a>
-					))}
 				</div>
-			)}
+				{project.id === 'moneyly' && (
+					<div className="flex justify-center lg:mr-12 lg:flex-none">
+						<MoneylyPhone label={t('moneyly.phone')} />
+					</div>
+				)}
+			</div>
+			<div className="mt-10 lg:mt-[72px] [&>figure:first-child]:mt-0">
+				{body}
+			</div>
+			<ProjectNext current={project} />
 		</article>
 	);
 }

@@ -1,29 +1,116 @@
 ---
 locale: es
-linkLabel: Ver proyecto en vivo ↗
-summary: 'Aplicación completa de gestión financiera personal: dashboard inteligente, transacciones, presupuestos y metas de ahorro.'
+name: Moneyly
+year: '2025'
+kind: producto propio
+link: https://moneyly-front.vercel.app/
+linkLabel: Abrir la app
+tags: [Next.js, TypeScript, TailwindCSS, TanStack Query, Express, Drizzle ORM, PostgreSQL]
+relatedPost: zod
+summary: "¿Cuánto puedo gastar todavía hasta el próximo sueldo? La app entera existe para responder eso con un solo número."
 repos:
-  - label: Front en GitHub ↗
-  - label: Back en GitHub ↗
+  - url: https://github.com/dev-bernardofofg/moneyly-back
+    label: Ver el código
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="loose">
 
 ## El problema
 
-Gestión financiera personal dispersa en hojas de cálculo: sin visión consolidada, sin alertas de presupuesto y sin incentivo para mantener metas de ahorro.
+El dinero vivía repartido en hojas de cálculo: sin visión del todo, sin aviso de presupuesto a punto de reventar y sin nada que ayudara a mantener una meta.
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
 
 ## Lo que decidí
 
-Front en Next.js y API en Express con Drizzle sobre PostgreSQL, en repositorios separados. El contrato vive en los schemas Zod: generan la spec OpenAPI y, a partir de ella, kubb y orval generan los hooks tipados que consume el front — cambia el schema y el front rompe en compile-time, no en producción. TanStack Query cuida del caché y la invalidación.
+Un número por delante de todos: el saldo libre. Es lo que hay en la cuenta, más lo que todavía entra, menos lo que ya tiene dueño.
 
-<Snippet file="db/schema.ts" lang="ts">
-{`export const transactions = pgTable('transactions', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  amount: numeric('amount').notNull(),
-  categoryId: uuid('category_id').references(() => categories.id),
-  occurredAt: timestamp('occurred_at').notNull(),
-});`}
+Y un solo contrato entre los dos lados. El schema Zod genera el OpenAPI, y de ahí salen los hooks del front. Si cambia aquí, el error aparece al compilar.
+
+Dejé fuera la conexión directa con el banco, por Open Finance. No tenía confianza en la seguridad para poner algo así en línea.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+## El saldo libre, de la base de datos a la pantalla
+
+<Step title="En la base de datos">
+
+Dinero en centavos, número entero. Con decimales, tarde o temprano la cuenta no cierra.
+
+<Snippet file="infra/db/schema.ts" lang="ts" highlight="openingBalance">
+{`export const accounts = pgTable('accounts', {
+  // ...
+  openingBalance: integer('opening_balance')
+    .default(0).notNull(), // centavos
+  openingBalanceDate: timestamp('opening_balance_date'),`}
 </Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="En la regla">
+
+Una función pura, fácil de probar: entran los valores, sale el saldo.
+
+<Snippet file="overview/helpers/free-balance.ts" lang="ts" highlight="accountsBalance">
+{`export const calculateFreeBalance = (
+  input: FreeBalanceInput
+): number =>
+  roundMoney(
+    input.accountsBalance
+      + input.otherIncome
+      - input.recurringExpense
+      - input.cardBills);`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="En el contrato">
+
+El total sale tipado de la API y llega tipado al front.
+
+<Snippet file="core/openapi/schemas.ts" lang="ts" highlight="total">
+{`'ForecastResponse',
+z.object({
+  freeBalance: z.object({
+    total: money,
+    until: isoDate,
+    confidence: z.enum(FORECAST_CONFIDENCES),`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="join">
 
 ## Cómo quedó
 
-App completa en producción: dashboard con visión mensual, control de transacciones por categoría, presupuestos con progreso y metas de ahorro.
+Está en línea, con transacciones por categoría, presupuestos con progreso y metas de ahorro.
+
+Express, Drizzle y PostgreSQL detrás. Next.js y TanStack Query delante.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+## Lo que haría distinto hoy
+
+No haría tantas funcionalidades de una vez. Partiría de mis dolores del día a día, uno por uno. Cuando empecé a hacerlo así, ayudó mucho.
+
+</ThreadRow>
+
+</ThreadGrid>

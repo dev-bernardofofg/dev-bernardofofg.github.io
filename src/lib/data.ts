@@ -26,6 +26,9 @@ export type Project = {
 	id: string;
 	name: string;
 	year: string;
+	kind: Translated<string>;
+	/** Anotação ligada ao projeto, no fim da página. */
+	relatedPost?: string;
 	link?: string;
 	linkLabel?: Translated<string>;
 	repos?: RepoLink[];

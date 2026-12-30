@@ -1,29 +1,116 @@
 ---
 locale: en
-linkLabel: View live project ↗
-summary: 'Full personal finance app: smart dashboard, transactions, budgets and savings goals.'
+name: Moneyly
+year: '2025'
+kind: my own product
+link: https://moneyly-front.vercel.app/
+linkLabel: Open the app
+tags: [Next.js, TypeScript, TailwindCSS, TanStack Query, Express, Drizzle ORM, PostgreSQL]
+relatedPost: zod
+summary: "How much can I still spend before the next paycheck? The whole app exists to answer that with a single number."
 repos:
-  - label: Front on GitHub ↗
-  - label: Back on GitHub ↗
+  - url: https://github.com/dev-bernardofofg/moneyly-back
+    label: See the code
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="loose">
 
 ## The problem
 
-Personal finance scattered across spreadsheets: no consolidated view, no budget alerts and no incentive to stick to savings goals.
+My money lived scattered across spreadsheets: no view of the whole, no warning when a budget was about to burst and nothing to help me keep a goal.
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
 
 ## What I decided
 
-Front in Next.js and API in Express with Drizzle over PostgreSQL, in separate repos. The contract lives in Zod schemas: they generate the OpenAPI spec and, from it, kubb and orval generate the typed hooks the front consumes — change the schema and the front breaks at compile-time, not in production. TanStack Query handles cache and invalidation.
+One number ahead of all the others: the free balance. It is what is in the account, plus what is still coming in, minus what is already spoken for.
 
-<Snippet file="db/schema.ts" lang="ts">
-{`export const transactions = pgTable('transactions', {
-  id: uuid('id').primaryKey().defaultRandom(),
-  amount: numeric('amount').notNull(),
-  categoryId: uuid('category_id').references(() => categories.id),
-  occurredAt: timestamp('occurred_at').notNull(),
-});`}
+And a single contract between both sides. The Zod schema generates the OpenAPI spec, and the front-end hooks come out of it. Change it here, and the error shows up at compile time.
+
+I left out the direct bank connection, through Open Finance. I was not confident enough in the security to put something like that live.
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+## The free balance, from database to screen
+
+<Step title="In the database">
+
+Money in cents, as whole numbers. With decimals, sooner or later the sums stop adding up.
+
+<Snippet file="infra/db/schema.ts" lang="ts" highlight="openingBalance">
+{`export const accounts = pgTable('accounts', {
+  // ...
+  openingBalance: integer('opening_balance')
+    .default(0).notNull(), // cents
+  openingBalanceDate: timestamp('opening_balance_date'),`}
 </Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="In the rule">
+
+A pure function, easy to test: values go in, the balance comes out.
+
+<Snippet file="overview/helpers/free-balance.ts" lang="ts" highlight="accountsBalance">
+{`export const calculateFreeBalance = (
+  input: FreeBalanceInput
+): number =>
+  roundMoney(
+    input.accountsBalance
+      + input.otherIncome
+      - input.recurringExpense
+      - input.cardBills);`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Step title="In the contract">
+
+The total leaves the API typed and reaches the front-end typed.
+
+<Snippet file="core/openapi/schemas.ts" lang="ts" highlight="total">
+{`'ForecastResponse',
+z.object({
+  freeBalance: z.object({
+    total: money,
+    until: isoDate,
+    confidence: z.enum(FORECAST_CONFIDENCES),`}
+</Snippet>
+
+</Step>
+
+</ThreadRow>
+
+<ThreadRow shape="join">
 
 ## How it turned out
 
-Full app in production: monthly dashboard, transactions tracked by category, budgets with progress and savings goals.
+It is live, with transactions by category, budgets with progress and savings goals.
+
+Express, Drizzle and PostgreSQL behind. Next.js and TanStack Query in front.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
+
+## What I would do differently today
+
+I would not build so many features at once. I would start from my own day-to-day pains, one by one. When I began working like that, it helped a lot.
+
+</ThreadRow>
+
+</ThreadGrid>

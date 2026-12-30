@@ -3,6 +3,7 @@ import path from 'node:path';
 import { Callout } from '@/app/_components/mdx/callout';
 import { RuleSteps } from '@/app/_components/mdx/rule-steps';
 import { Snippet } from '@/app/_components/mdx/snippet';
+import { Step } from '@/app/_components/mdx/step';
 import { Screenshot } from '@/app/_components/screenshot';
 import { ThreadGrid, ThreadRow } from '@/app/_components/thread';
 import type { Locale } from '@/i18n/config';
@@ -17,6 +18,7 @@ const components = {
 	Snippet,
 	RuleSteps,
 	Screenshot,
+	Step,
 	ThreadGrid,
 	ThreadRow,
 	Modules: ({ children }: { children: React.ReactNode }) => (

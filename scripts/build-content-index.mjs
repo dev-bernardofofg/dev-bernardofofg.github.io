@@ -2,7 +2,7 @@
 // Reads frontmatter + body of every content/posts and content/projects MDX,
 // then writes src/lib/content-index.generated.ts with:
 //   - the posts[] array (translatable title/excerpt merged across pt-BR/en/es)
-//   - the projects[] array (translatable linkLabel/summary/problem/decision/result/repos.label)
+//   - the projects[] array (translatable kind/linkLabel/summary/repos.label)
 //   - computed reading time (words / 200 wpm, ceil, min 1)
 //
 // This file is the single source of truth consumed by src/lib/data.ts.
@@ -123,6 +123,8 @@ const buildProjects = () => {
 			id: slug,
 			name: required(d.name, `${slug}.name`),
 			year: required(d.year, `${slug}.year`),
+			kind: translatedField(bySlug, 'kind', slug),
+			...(d.relatedPost && { relatedPost: d.relatedPost }),
 			tags: required(d.tags, `${slug}.tags`),
 			// projeto de cliente pode não ter link aberto
 			...(d.link && {
