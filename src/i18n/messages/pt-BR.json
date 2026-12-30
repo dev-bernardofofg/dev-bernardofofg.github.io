@@ -26,8 +26,6 @@
 	},
 	"blog": {
 		"filterAll": "tudo",
-		"min": "min",
-		"minRead": "min de leitura",
 		"copy": "copiar",
 		"title": "Anotações",
 		"description": "Bugs que me morderam, padrões que ficaram e coisas pequenas que eu queria ter sabido antes.",
@@ -40,7 +38,10 @@
 			"pattern": "padrão",
 			"deep-dive": "mergulho",
 			"til": "aprendi hoje"
-		}
+		},
+		"filterLabel": "Filtrar anotações",
+		"backToList": "Ou volte para a lista",
+		"keepGoing": "Outras anotações"
 	},
 	"projects": {
 		"title": "Projetos",
@@ -81,6 +82,29 @@
 			"description": "Algo quebrou ao montar esta página. Tente de novo ou volte pro começo.",
 			"retry": "Tentar de novo",
 			"home": "Voltar pro começo"
+		}
+	},
+	"drawings": {
+		"contract": {
+			"label": "Um fio que passa por um nó e se abre em três",
+			"type": "tipo",
+			"validation": "validação"
+		},
+		"transaction": {
+			"label": "Um fio dá a volta no débito e o crédito fica solto do lado de fora",
+			"debit": "débito",
+			"credit": "crédito",
+			"debitTx": "débito, com tx",
+			"creditDb": "crédito, com db"
+		},
+		"rotation": {
+			"label": "Um fio que dá três voltas, a última mais forte"
+		},
+		"index": {
+			"label": "Cinquenta pontos apagados e um só alcançado pelo fio"
+		},
+		"lost": {
+			"label": "O fio sai, se enrola e termina solto"
 		}
 	}
 }

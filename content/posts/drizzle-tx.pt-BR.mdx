@@ -4,24 +4,52 @@ title: 'Transações no Drizzle: onde o rollback silencioso mora'
 excerpt: 'Um bug de produção, três linhas de fix, uma lição sobre isolation levels.'
 cat: DEEP DIVE
 dateIso: '2026-06-30'
-teaser: |
-  await db.transaction(async (tx) => {
-    // use SEMPRE tx aqui — não db
-  });
 ---
 
-O bug: dentro de db.transaction, uma das queries usava db em vez de tx. Ela rodava fora da transação — commitava sozinha mesmo quando o resto sofria rollback. Nenhum erro, nenhum log. Só dado inconsistente dias depois.
+<ThreadGrid>
 
-<Snippet file="services/transfer.ts" lang="ts">
+<ThreadRow shape="straight">
+
+O bug: dentro de `db.transaction`, uma das queries usava `db` em vez de `tx`. Ela rodava fora da transação e commitava sozinha, mesmo quando o resto sofria rollback.
+
+Nenhum erro, nenhum log. Só dado inconsistente dias depois.
+
+</ThreadRow>
+
+<ThreadRow shape="loose">
+
+<Snippet file="services/transfer.ts" lang="ts" note="com o bug" badLine={3}>
 {`await db.transaction(async (tx) => {
   await tx.insert(entries).values(debit);
-  await db.insert(entries).values(credit); // 🐛 fora da transação!
+  await db.insert(entries).values(credit); // fora da transação!
 });`}
 </Snippet>
 
-O fix é trivial (usar tx), mas a lição maior foi sobre isolation: o default do Postgres é READ COMMITTED, e para um ledger isso permite anomalias de leitura entre as duas pernas do lançamento. Transações financeiras pedem SERIALIZABLE — e retry no conflito.
+</ThreadRow>
 
-<Snippet file="services/transfer.ts" lang="ts">
+<ThreadRow shape="straight">
+
+<TransactionFigure>
+
+Se a transação desfaz, o débito volta atrás. O crédito já foi gravado e ninguém avisa.
+
+</TransactionFigure>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+## O fix é trivial. A lição, não.
+
+Trocar por `tx` resolve, mas a lição maior foi sobre isolation. O default do Postgres é READ COMMITTED, e para um ledger isso permite anomalias de leitura entre as duas pernas do lançamento.
+
+Transações financeiras pedem SERIALIZABLE, e retry no conflito.
+
+</ThreadRow>
+
+<ThreadRow shape="join">
+
+<Snippet file="services/transfer.ts" lang="ts" note="agora com as duas pernas dentro">
 {`await db.transaction(
   async (tx) => {
     await tx.insert(entries).values(debit);
@@ -31,6 +59,14 @@ O fix é trivial (usar tx), mas a lição maior foi sobre isolation: o default d
 );`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="end">
+
 <Callout>
-Regra de lint que adotei: proibir referência a db dentro de callbacks de transaction. Um no-restricted-syntax resolve.
+Regra de lint que adotei: proibir referência a db dentro de callbacks de transaction. Um <span className="whitespace-nowrap">no-restricted-syntax</span> resolve.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

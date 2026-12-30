@@ -1,12 +1,20 @@
 ---
 locale: es
 title: 'Refresh tokens sin sesión: rotación con JWT en 80 líneas'
-excerpt: 'El trade-off entre stateless puro y revocación inmediata — y el término medio que uso en producción.'
+excerpt: "El término medio entre stateless puro y revocación inmediata."
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 JWT stateless puro tiene un problema famoso: no se puede revocar. El término medio que uso: access token corto (15 min) totalmente stateless + refresh token opaco, persistido y rotado en cada uso.
 
-<Snippet file="auth/refresh.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="auth/refresh.ts" lang="ts" highlight="revokeFamily">
 {`export async function refresh(oldToken: string) {
   const stored = await findRefreshToken(hash(oldToken));
   if (!stored || stored.usedAt) {
@@ -19,8 +27,20 @@ JWT stateless puro tiene un problema famoso: no se puede revocar. El término me
 }`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
 El detalle que casi nadie implementa: detección de reuso. Si un refresh token ya usado aparece de nuevo, alguien lo robó — revocar la familia entera desloga al atacante y al usuario legítimo, que simplemente vuelve a loguearse.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
 
 <Callout>
 Costo real: una lectura a la base por refresh (cada ~15 min por usuario), no por request. El access token sigue 100% stateless.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

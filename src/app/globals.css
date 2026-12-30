@@ -76,16 +76,39 @@
 
 .code-highlight pre {
 	margin: 0;
-	padding: 16px;
+	padding-block: 16px;
 	overflow-x: auto;
 	font-family: var(--font-mono);
 	font-size: 14px;
 	line-height: 1.8;
 
 	@media (width >= 40rem) {
-		padding: 22px 26px;
+		padding-block: 22px;
 		font-size: 16px;
 	}
+}
+
+/* o recuo fica na linha, para a faixa do erro ir de ponta a ponta */
+.code-highlight code {
+	display: block;
+	width: max-content;
+	min-width: 100%;
+}
+.code-highlight .line {
+	display: inline-block;
+	width: 100%;
+	padding-inline: 16px;
+
+	@media (width >= 40rem) {
+		padding-inline: 26px;
+	}
+}
+.code-highlight .code-bad {
+	background: #4a2a20;
+	color: #ffe3d8;
+}
+.code-highlight .code-bad > span {
+	color: inherit !important;
 }
 
 .code-highlight .code-term,

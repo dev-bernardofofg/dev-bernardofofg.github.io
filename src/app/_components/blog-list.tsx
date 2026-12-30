@@ -1,64 +1,48 @@
 'use client';
 
-import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import {
 	type CategoryFilter,
 	filterToSlug,
 	slugToFilter,
 } from '@/lib/category';
 import { posts } from '@/lib/data';
-import { localize } from '@/lib/i18n';
-import { formatDate } from '@/lib/utils';
-import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { CategoryFilters } from './category-filters';
+import { PostItem } from './post-item';
 
-export const BlogList = () => {
-	const t = useTranslations('blog');
-	const locale = useLocale();
+const FilteredList = ({ filter }: { filter: CategoryFilter }) => {
 	const router = useRouter();
 	const pathname = usePathname();
-	const searchParams = useSearchParams();
-
-	const filter = slugToFilter(searchParams.get('cat'));
 
 	const setFilter = (next: CategoryFilter) => {
 		const query = next === 'ALL' ? '' : `?cat=${filterToSlug(next)}`;
 		router.replace(`${pathname}${query}`, { scroll: false });
 	};
 
-	const filtered =
+	const visible =
 		filter === 'ALL' ? posts : posts.filter((post) => post.cat === filter);
 
 	return (
 		<>
-			<div className="mt-8">
-				<CategoryFilters value={filter} onChange={setFilter} />
-			</div>
-			<ul className="mt-6 max-w-[860px] divide-y divide-line">
-				{filtered.map((post) => (
-					<li key={post.id} className="py-8">
-						<p className="text-[16px] text-muted">
-							{formatDate(post.dateIso, locale)},{' '}
-							<span data-category>
-								{t(`categories.${filterToSlug(post.cat)}`)}
-							</span>
-							, {post.min} {t('min')}
-						</p>
-						<h2 className="mt-2 text-balance font-display text-[26px] leading-[1.25] md:text-[34px]">
-							<Link
-								href={`/blog/${post.id}`}
-								className="hover:text-thread-soft"
-							>
-								{localize(post.title, locale)}
-							</Link>
-						</h2>
-						<p className="mt-3 max-w-[700px] text-[18px] text-secondary leading-[1.6]">
-							{localize(post.excerpt, locale)}
-						</p>
-					</li>
+			<CategoryFilters value={filter} onChange={setFilter} />
+			<ul className="mt-10 flex flex-wrap gap-x-20 gap-y-16 lg:mt-14 lg:gap-y-24">
+				{visible.map((post) => (
+					<PostItem key={post.id} post={post} />
 				))}
 			</ul>
 		</>
 	);
 };
+
+const ListFromUrl = () => (
+	<FilteredList filter={slugToFilter(useSearchParams().get('cat'))} />
+);
+
+// O fallback é a lista inteira: ela sai no HTML, mesmo antes do JavaScript.
+export const BlogList = () => (
+	<Suspense fallback={<FilteredList filter="ALL" />}>
+		<ListFromUrl />
+	</Suspense>
+);

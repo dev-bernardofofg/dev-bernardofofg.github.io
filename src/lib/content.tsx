@@ -4,6 +4,7 @@ import { Callout } from '@/app/_components/mdx/callout';
 import { RuleSteps } from '@/app/_components/mdx/rule-steps';
 import { Snippet } from '@/app/_components/mdx/snippet';
 import { Step } from '@/app/_components/mdx/step';
+import { TransactionFigure } from '@/app/_components/post-drawings';
 import { Screenshot } from '@/app/_components/screenshot';
 import { ThreadGrid, ThreadRow } from '@/app/_components/thread';
 import type { Locale } from '@/i18n/config';
@@ -21,6 +22,7 @@ const components = {
 	Step,
 	ThreadGrid,
 	ThreadRow,
+	TransactionFigure,
 	Modules: ({ children }: { children: React.ReactNode }) => (
 		<div className="[&_p]:mt-3.5 [&_p]:text-[16px] [&_p]:text-muted [&_p]:leading-normal md:[&_p]:text-[17px]">
 			{children}
@@ -37,7 +39,7 @@ const components = {
 		</h3>
 	),
 	p: ({ children }: { children?: React.ReactNode }) => (
-		<p className="mt-5 max-w-[760px] text-[18px] leading-[1.7] md:text-[21px]">
+		<p className="mt-5 max-w-[680px] text-[18px] leading-[1.7] md:text-[21px]">
 			{children}
 		</p>
 	),

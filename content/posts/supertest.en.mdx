@@ -1,12 +1,20 @@
 ---
 locale: en
 title: 'supertest accepts the Express app directly, no listen() needed'
-excerpt: 'Integration tests with no busy port, no server beforeAll, no port-in-use flakiness in CI.'
+excerpt: "Integration tests with no busy port and no server beforeAll."
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 I used to spin up the server in a beforeAll, pick a random port and pray CI did not collide. I found out supertest accepts the app instance directly — it binds to an ephemeral port per request on its own.
 
-<Snippet file="users.test.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="users.test.ts" lang="ts" highlight="request(app)">
 {`import request from 'supertest';
 import { app } from '../src/app'; // no app.listen()
 
@@ -16,6 +24,14 @@ it('rejects invalid email', async () => {
 });`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="end">
+
 <Callout>
 The requirement: export the app separately from listen(). That split also makes serverless and load testing easier.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

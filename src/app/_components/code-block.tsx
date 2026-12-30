@@ -4,12 +4,12 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 type CodeBlockProps = {
-	file?: string;
+	caption?: string;
 	code: string;
 	html: string;
 };
 
-export const CodeBlock = ({ file, code, html }: CodeBlockProps) => {
+export const CodeBlock = ({ caption, code, html }: CodeBlockProps) => {
 	const t = useTranslations('blog');
 	const [copied, setCopied] = useState(false);
 
@@ -22,7 +22,7 @@ export const CodeBlock = ({ file, code, html }: CodeBlockProps) => {
 	return (
 		<figure className="my-8 max-w-[760px]">
 			<figcaption className="flex items-center justify-between gap-4 text-[16px] text-muted">
-				{file}
+				{caption}
 				<button
 					type="button"
 					onClick={copy}

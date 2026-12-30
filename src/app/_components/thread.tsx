@@ -123,7 +123,7 @@ export const ThreadRow = ({ shape, className, children }: ThreadRowProps) => (
 		<Thread shape={shape} />
 		<div
 			className={cn(
-				'min-w-0 [&>h2:first-child]:mt-0',
+				'min-w-0 [&>:first-child]:mt-0 [&>figure:last-child]:mb-0',
 				shape === 'end' ? 'pb-2 pl-2 lg:pl-3' : 'pb-12 lg:pb-16',
 				className,
 			)}

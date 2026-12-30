@@ -4,18 +4,50 @@ title: 'Drizzle transactions: where silent rollback lives'
 excerpt: 'A production bug, a three-line fix, one lesson about isolation levels.'
 ---
 
-The bug: inside db.transaction, one query used db instead of tx. It ran outside the transaction — it committed on its own even when the rest rolled back. No error, no log. Just inconsistent data days later.
+<ThreadGrid>
 
-<Snippet file="services/transfer.ts" lang="ts">
+<ThreadRow shape="straight">
+
+The bug: inside `db.transaction`, one of the queries used `db` instead of `tx`. It ran outside the transaction and committed on its own, even when the rest rolled back.
+
+No error, no log. Just inconsistent data days later.
+
+</ThreadRow>
+
+<ThreadRow shape="loose">
+
+<Snippet file="services/transfer.ts" lang="ts" note="with the bug" badLine={3}>
 {`await db.transaction(async (tx) => {
   await tx.insert(entries).values(debit);
-  await db.insert(entries).values(credit); // 🐛 outside the transaction!
+  await db.insert(entries).values(credit); // outside the transaction!
 });`}
 </Snippet>
 
-The fix is trivial (use tx), but the bigger lesson was about isolation: Postgres defaults to READ COMMITTED, and for a ledger that allows read anomalies between the two legs of the entry. Financial transactions call for SERIALIZABLE — plus retry on conflict.
+</ThreadRow>
 
-<Snippet file="services/transfer.ts" lang="ts">
+<ThreadRow shape="straight">
+
+<TransactionFigure>
+
+If the transaction rolls back, the debit is undone. The credit is already saved and nobody tells you.
+
+</TransactionFigure>
+
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
+## The fix is trivial. The lesson is not.
+
+Switching to `tx` solves it, but the bigger lesson was about isolation. Postgres defaults to READ COMMITTED, and for a ledger that allows read anomalies between the two legs of the entry.
+
+Financial transactions call for SERIALIZABLE, and retry on conflict.
+
+</ThreadRow>
+
+<ThreadRow shape="join">
+
+<Snippet file="services/transfer.ts" lang="ts" note="now with both legs inside">
 {`await db.transaction(
   async (tx) => {
     await tx.insert(entries).values(debit);
@@ -25,6 +57,14 @@ The fix is trivial (use tx), but the bigger lesson was about isolation: Postgres
 );`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="end">
+
 <Callout>
-A lint rule I adopted: forbid references to db inside transaction callbacks. A no-restricted-syntax rule does the job.
+A lint rule I adopted: forbid references to db inside transaction callbacks. A <span className="whitespace-nowrap">no-restricted-syntax</span> rule does the job.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

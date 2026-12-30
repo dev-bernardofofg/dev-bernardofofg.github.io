@@ -7,6 +7,10 @@ type SnippetProps = {
 	lang?: 'ts' | 'tsx' | 'sql' | 'js';
 	/** Termo que fica em coral: a primeira vez que aparece no código. */
 	highlight?: string;
+	/** O que este trecho mostra, ao lado do nome do arquivo. */
+	note?: string;
+	/** Número da linha com o erro, a partir de 1. */
+	badLine?: number;
 	children: string;
 };
 
@@ -22,6 +26,8 @@ export const Snippet = async ({
 	file,
 	lang,
 	highlight,
+	note,
+	badLine,
 	children,
 }: SnippetProps) => {
 	const code = String(children).trim();
@@ -42,6 +48,19 @@ export const Snippet = async ({
 					},
 				]
 			: [],
+		transformers: [
+			{
+				line(node, number) {
+					if (number === badLine) this.addClassToHast(node, 'code-bad');
+				},
+			},
+		],
 	});
-	return <CodeBlock file={file} code={code} html={html} />;
+	return (
+		<CodeBlock
+			caption={[file, note].filter(Boolean).join(', ')}
+			code={code}
+			html={html}
+		/>
+	);
 };

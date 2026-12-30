@@ -26,8 +26,6 @@
 	},
 	"blog": {
 		"filterAll": "todo",
-		"min": "min",
-		"minRead": "min de lectura",
 		"copy": "copiar",
 		"title": "Notas",
 		"description": "Bugs que me mordieron, patrones que se quedaron y cosas pequeñas que me habría gustado saber antes.",
@@ -40,7 +38,10 @@
 			"pattern": "patrón",
 			"deep-dive": "a fondo",
 			"til": "aprendí hoy"
-		}
+		},
+		"filterLabel": "Filtrar notas",
+		"backToList": "O vuelve a la lista",
+		"keepGoing": "Otras notas"
 	},
 	"projects": {
 		"title": "Proyectos",
@@ -81,6 +82,29 @@
 			"description": "Algo falló al armar esta página. Inténtalo de nuevo o vuelve al inicio.",
 			"retry": "Intentar de nuevo",
 			"home": "Volver al inicio"
+		}
+	},
+	"drawings": {
+		"contract": {
+			"label": "Un hilo que pasa por un nudo y se abre en tres",
+			"type": "tipo",
+			"validation": "validación"
+		},
+		"transaction": {
+			"label": "Un hilo rodea el débito y el crédito queda suelto afuera",
+			"debit": "débito",
+			"credit": "crédito",
+			"debitTx": "débito, con tx",
+			"creditDb": "crédito, con db"
+		},
+		"rotation": {
+			"label": "Un hilo que da tres vueltas, la última más fuerte"
+		},
+		"index": {
+			"label": "Cincuenta puntos apagados y uno solo alcanzado por el hilo"
+		},
+		"lost": {
+			"label": "El hilo sale, se enreda y termina suelto"
 		}
 	}
 }

@@ -83,6 +83,46 @@ test.describe('routes render', () => {
 		expect(await code.innerText()).toMatch(/^ {2}\S/m);
 	});
 
+	test('drizzle note marks the wrong line and draws the leak', async ({
+		page,
+	}) => {
+		for (const locale of ['', '/en', '/es']) {
+			await page.goto(`${locale}/blog/drizzle-tx`);
+			await expect(page.locator('.code-bad')).toHaveCount(1);
+			await expect(page.locator('.code-bad')).toContainText('await db.insert');
+			await expect(
+				page.locator('article figure svg[role="img"]:visible'),
+			).toHaveCount(1);
+			await expect(
+				page.locator(`article nav a[href="${locale}/blog"]`),
+			).toBeVisible();
+		}
+	});
+
+	test('notes come in the HTML, before any script runs', async ({
+		request,
+	}) => {
+		const html = await (await request.get('/blog')).text();
+		for (const slug of ['zod', 'supertest', 'drizzle-tx', 'jwt', 'pg-index']) {
+			expect(html).toContain(`href="/blog/${slug}"`);
+		}
+	});
+
+	test('unknown pages answer 404 with a way back', async ({ page }) => {
+		for (const [path, title] of [
+			['/blog/nao-existe', 'Esse fio não leva'],
+			['/qualquer/coisa', 'Esse fio não leva'],
+			['/en/anything', 'This thread leads nowhere'],
+		] as const) {
+			const response = await page.goto(path);
+			expect(response?.status()).toBe(404);
+			await expect(page.getByRole('heading', { level: 1 })).toContainText(
+				title,
+			);
+			await expect(page.locator('main a')).toHaveCount(2);
+		}
+	});
+
 	test('projects list and case study open', async ({ page }) => {
 		await page.goto('/projetos');
 		await expect(page.locator('a[href="/projetos/moneyly"]')).toBeVisible();

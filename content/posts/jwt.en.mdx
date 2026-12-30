@@ -1,12 +1,20 @@
 ---
 locale: en
 title: 'Sessionless refresh tokens: JWT rotation in 80 lines'
-excerpt: 'The trade-off between pure stateless and instant revocation — and the middle ground I use in production.'
+excerpt: "The middle ground between pure stateless and instant revocation."
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 Pure stateless JWT has a famous problem: you cannot revoke it. The middle ground I use: a short access token (15 min), fully stateless, plus an opaque refresh token, persisted and rotated on every use.
 
-<Snippet file="auth/refresh.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="auth/refresh.ts" lang="ts" highlight="revokeFamily">
 {`export async function refresh(oldToken: string) {
   const stored = await findRefreshToken(hash(oldToken));
   if (!stored || stored.usedAt) {
@@ -19,8 +27,20 @@ Pure stateless JWT has a famous problem: you cannot revoke it. The middle ground
 }`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
 The detail almost no one implements: reuse detection. If an already-used refresh token shows up again, someone stole it — revoking the whole family logs out the attacker and the legit user, who simply logs in again.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
 
 <Callout>
 Real cost: one database read per refresh (every ~15 min per user), not per request. The access token stays 100% stateless.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

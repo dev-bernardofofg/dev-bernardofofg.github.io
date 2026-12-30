@@ -7,7 +7,6 @@ export const postsIndex: Post[] = [
 		id: 'zod',
 		cat: 'PATTERN',
 		dateIso: '2026-07-08',
-		min: 1,
 		title: {
 			'pt-BR': 'Zod como fonte única do contrato: parse, não validate',
 			en: 'Zod as the single source of the contract: parse, not validate',
@@ -15,18 +14,15 @@ export const postsIndex: Post[] = [
 		},
 		excerpt: {
 			'pt-BR':
-				'O tipo já existe no schema — inferir em vez de duplicar mudou como eu desenho APIs. DTOs duplicados eram a fonte nº 1 de drift entre front e back.',
-			en: 'The type already lives in the schema — inferring instead of duplicating changed how I design APIs. Duplicated DTOs were the #1 source of drift between front and back.',
-			es: 'El tipo ya existe en el schema — inferirlo en vez de duplicarlo cambió cómo diseño APIs. Los DTOs duplicados eran la fuente nº 1 de drift entre front y back.',
+				'O tipo já existe no schema. Inferir em vez de duplicar mudou como eu desenho APIs.',
+			en: 'The type already lives in the schema. Inferring instead of duplicating changed how I design APIs.',
+			es: 'El tipo ya existe en el schema. Inferirlo en vez de duplicarlo cambió cómo diseño APIs.',
 		},
-		teaser:
-			'const CreateUser = z.object({ email: z.string().email() });\ntype CreateUser = z.infer<typeof CreateUser>; // um só lugar\n',
 	},
 	{
 		id: 'supertest',
 		cat: 'TIL',
 		dateIso: '2026-07-03',
-		min: 1,
 		title: {
 			'pt-BR': 'supertest aceita o app do Express direto, sem listen()',
 			en: 'supertest accepts the Express app directly, no listen() needed',
@@ -34,17 +30,15 @@ export const postsIndex: Post[] = [
 		},
 		excerpt: {
 			'pt-BR':
-				'Testes de integração sem porta ocupada, sem beforeAll de servidor, sem flakiness de porta em uso no CI.',
-			en: 'Integration tests with no busy port, no server beforeAll, no port-in-use flakiness in CI.',
-			es: 'Tests de integración sin puerto ocupado, sin beforeAll de servidor, sin flakiness de puerto en uso en CI.',
+				'Testes de integração sem porta ocupada e sem beforeAll de servidor.',
+			en: 'Integration tests with no busy port and no server beforeAll.',
+			es: 'Tests de integración sin puerto ocupado y sin beforeAll de servidor.',
 		},
-		teaser: null,
 	},
 	{
 		id: 'drizzle-tx',
 		cat: 'DEEP DIVE',
 		dateIso: '2026-06-30',
-		min: 1,
 		title: {
 			'pt-BR': 'Transações no Drizzle: onde o rollback silencioso mora',
 			en: 'Drizzle transactions: where silent rollback lives',
@@ -56,32 +50,26 @@ export const postsIndex: Post[] = [
 			en: 'A production bug, a three-line fix, one lesson about isolation levels.',
 			es: 'Un bug de producción, tres líneas de fix, una lección sobre niveles de aislamiento.',
 		},
-		teaser:
-			'await db.transaction(async (tx) => {\n  // use SEMPRE tx aqui — não db\n});\n',
 	},
 	{
 		id: 'jwt',
 		cat: 'PATTERN',
 		dateIso: '2026-06-19',
-		min: 1,
 		title: {
 			'pt-BR': 'Refresh tokens sem sessão: rotação com JWT em 80 linhas',
 			en: 'Sessionless refresh tokens: JWT rotation in 80 lines',
 			es: 'Refresh tokens sin sesión: rotación con JWT en 80 líneas',
 		},
 		excerpt: {
-			'pt-BR':
-				'O trade-off entre stateless puro e revogação imediata — e o meio-termo que uso em produção.',
-			en: 'The trade-off between pure stateless and instant revocation — and the middle ground I use in production.',
-			es: 'El trade-off entre stateless puro y revocación inmediata — y el término medio que uso en producción.',
+			'pt-BR': 'O meio-termo entre stateless puro e revogação imediata.',
+			en: 'The middle ground between pure stateless and instant revocation.',
+			es: 'El término medio entre stateless puro y revocación inmediata.',
 		},
-		teaser: null,
 	},
 	{
 		id: 'pg-index',
 		cat: 'DEEP DIVE',
 		dateIso: '2026-06-11',
-		min: 1,
 		title: {
 			'pt-BR': 'Índices parciais no Postgres que cortaram 40% do p95',
 			en: 'Partial indexes in Postgres that cut 40% of p95',
@@ -92,7 +80,6 @@ export const postsIndex: Post[] = [
 			en: "When the index's WHERE matters more than the column.",
 			es: 'Cuando el WHERE del índice importa más que la columna.',
 		},
-		teaser: null,
 	},
 ];
 

@@ -1,12 +1,20 @@
 ---
 locale: es
 title: 'Zod como fuente única del contrato: parse, no validate'
-excerpt: 'El tipo ya existe en el schema — inferirlo en vez de duplicarlo cambió cómo diseño APIs. Los DTOs duplicados eran la fuente nº 1 de drift entre front y back.'
+excerpt: "El tipo ya existe en el schema. Inferirlo en vez de duplicarlo cambió cómo diseño APIs."
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 Durante mucho tiempo mantenía tres versiones del mismo contrato: la interfaz TypeScript, el validador del request y el DTO que consumía el front. Cada cambio de campo era una caza del tesoro — y el drift entre ellos era la causa nº 1 de bugs tontos en producción.
 
-<Snippet file="schemas/user.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="schemas/user.ts" lang="ts" highlight="z.infer">
 {`import { z } from 'zod';
 
 export const CreateUser = z.object({
@@ -17,15 +25,31 @@ export const CreateUser = z.object({
 export type CreateUser = z.infer<typeof CreateUser>;`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
 El giro clave es tratar el schema como la fuente única: el tipo se infiere de él, nunca se escribe a mano. Y en el handler, parse — no validate. Parse devuelve un valor nuevo, tipado y limpio; validar y seguir usando el objeto original deja pasar campos extra y coerción silenciosa.
 
-<Snippet file="routes/users.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="join">
+
+<Snippet file="routes/users.ts" lang="ts" highlight="CreateUser.parse">
 {`app.post('/users', (req, res) => {
   const input = CreateUser.parse(req.body); // lanza 400 si inválido
   // input es CreateUser — garantizado en runtime Y en compile-time
 });`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="end">
+
 <Callout>
 Bonus: publica los schemas en un paquete compartido y el front valida formularios con exactamente el mismo contrato — React Hook Form + zodResolver cierran el ciclo.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

@@ -26,8 +26,6 @@
 	},
 	"blog": {
 		"filterAll": "all",
-		"min": "min",
-		"minRead": "min read",
 		"copy": "copy",
 		"title": "Notes",
 		"description": "Bugs that bit me, patterns that stayed and small things I wish I had known earlier.",
@@ -40,7 +38,10 @@
 			"pattern": "pattern",
 			"deep-dive": "deep dive",
 			"til": "learned today"
-		}
+		},
+		"filterLabel": "Filter notes",
+		"backToList": "Or go back to the list",
+		"keepGoing": "More notes"
 	},
 	"projects": {
 		"title": "Projects",
@@ -81,6 +82,29 @@
 			"description": "Something broke while building this page. Try again or go back to the start.",
 			"retry": "Try again",
 			"home": "Back to the start"
+		}
+	},
+	"drawings": {
+		"contract": {
+			"label": "A thread goes through a knot and opens into three",
+			"type": "type",
+			"validation": "validation"
+		},
+		"transaction": {
+			"label": "A thread loops around the debit while the credit is left loose outside",
+			"debit": "debit",
+			"credit": "credit",
+			"debitTx": "debit, with tx",
+			"creditDb": "credit, with db"
+		},
+		"rotation": {
+			"label": "A thread that makes three loops, the last one stronger"
+		},
+		"index": {
+			"label": "Fifty dim dots and only one reached by the thread"
+		},
+		"lost": {
+			"label": "The thread sets off, tangles and ends loose"
 		}
 	}
 }

@@ -4,19 +4,38 @@ title: 'Índices parciais no Postgres que cortaram 40% do p95'
 excerpt: 'Quando o WHERE do índice importa mais que a coluna.'
 cat: DEEP DIVE
 dateIso: '2026-06-11'
-teaser: null
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 A query mais quente do sistema filtrava sempre por `status = 'pending'` — menos de 2% das linhas. O índice cheio em status era quase inútil: o planner preferia seq scan porque o índice indexava 98% de lixo.
 
-<Snippet file="migrations/0042_partial_idx.sql" lang="sql">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="migrations/0042_partial_idx.sql" lang="sql" highlight="WHERE">
 {`CREATE INDEX CONCURRENTLY idx_jobs_pending
   ON jobs (created_at)
   WHERE status = 'pending';`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="loop">
+
 Um índice parcial indexa só as linhas que a query realmente busca: 50x menor, sempre em cache, e o planner passa a usá-lo. O p95 do endpoint caiu 40% sem tocar em uma linha de código de aplicação.
+
+</ThreadRow>
+
+<ThreadRow shape="end">
 
 <Callout>
 Drizzle suporta índices parciais no schema via `.where()` no index builder — dá para versionar isso junto do resto.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

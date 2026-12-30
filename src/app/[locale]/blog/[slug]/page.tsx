@@ -1,7 +1,5 @@
-import { ReadingProgress } from '@/app/_components/reading-progress';
-import { RelatedPosts } from '@/app/_components/related-posts';
+import { PostNext } from '@/app/_components/post-next';
 import { type Locale, defaultLocale } from '@/i18n/config';
-import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { filterToSlug } from '@/lib/category';
 import { getPostBody } from '@/lib/content';
@@ -83,31 +81,23 @@ export default async function PostPage({ params }: PostPageProps) {
 	};
 
 	return (
-		<article className="page-width pt-6 md:pt-10">
-			<ReadingProgress />
+		<article className="page-width pt-7 md:pt-14">
 			<script
 				type="application/ld+json"
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD estático gerado do data layer
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(postJsonLd) }}
 			/>
-			<Link
-				href="/blog"
-				className="inline-block py-2 text-[17px] text-thread-soft underline underline-offset-[5px] hover:text-foreground"
-			>
-				{t('backToAll')}
-			</Link>
-			<p className="mt-7 text-[17px] text-muted">
-				{displayDate}, {t(`categories.${filterToSlug(post.cat)}`)}, {post.min}{' '}
-				{t('minRead')}
+			<p className="text-[16px] text-muted md:text-[17px]">
+				{displayDate}, {t(`categories.${filterToSlug(post.cat)}`)}
 			</p>
-			<h1 className="mt-3 max-w-[900px] text-balance font-display text-[36px] leading-[1.15] tracking-[-0.015em] md:text-[56px]">
+			<h1 className="mt-3 max-w-[900px] text-balance font-display text-[36px] leading-[1.15] tracking-[-0.015em] md:text-[64px] md:leading-[1.12]">
 				{localize(post.title, locale)}
 			</h1>
 			<p className="mt-5 max-w-[760px] text-[19px] text-secondary leading-[1.55] md:text-[22px]">
 				{localize(post.excerpt, locale)}
 			</p>
-			<div className="mt-8 max-w-[760px]">{body}</div>
-			<RelatedPosts current={post} />
+			<div className="mt-9 md:mt-14">{body}</div>
+			<PostNext current={post} />
 		</article>
 	);
 }

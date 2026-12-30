@@ -1,15 +1,22 @@
 ---
 locale: pt-BR
 title: 'supertest aceita o app do Express direto, sem listen()'
-excerpt: 'Testes de integração sem porta ocupada, sem beforeAll de servidor, sem flakiness de porta em uso no CI.'
+excerpt: "Testes de integração sem porta ocupada e sem beforeAll de servidor."
 cat: TIL
 dateIso: '2026-07-03'
-teaser: null
 ---
+
+<ThreadGrid>
+
+<ThreadRow shape="straight">
 
 Eu subia o servidor num beforeAll, escolhia porta aleatória e rezava para o CI não colidir. Descobri que o supertest aceita a instância do app diretamente — ele mesmo faz o bind numa porta efêmera por request.
 
-<Snippet file="users.test.ts" lang="ts">
+</ThreadRow>
+
+<ThreadRow shape="straight">
+
+<Snippet file="users.test.ts" lang="ts" highlight="request(app)">
 {`import request from 'supertest';
 import { app } from '../src/app'; // sem app.listen()
 
@@ -19,6 +26,14 @@ it('rejeita email inválido', async () => {
 });`}
 </Snippet>
 
+</ThreadRow>
+
+<ThreadRow shape="end">
+
 <Callout>
 O requisito: exportar o app separado do listen(). Essa separação também facilita serverless e testes de carga.
 </Callout>
+
+</ThreadRow>
+
+</ThreadGrid>

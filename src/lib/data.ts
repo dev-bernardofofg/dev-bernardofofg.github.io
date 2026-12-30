@@ -11,10 +11,8 @@ export type Post = {
 	id: string;
 	cat: PostCategory;
 	dateIso: string;
-	min: number;
 	title: Translated<string>;
 	excerpt: Translated<string>;
-	teaser: string | null;
 };
 
 export type RepoLink = {

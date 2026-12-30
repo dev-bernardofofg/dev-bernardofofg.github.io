@@ -3,16 +3,14 @@
 // then writes src/lib/content-index.generated.ts with:
 //   - the posts[] array (translatable title/excerpt merged across pt-BR/en/es)
 //   - the projects[] array (translatable kind/linkLabel/summary/repos.label)
-//   - computed reading time (words / 200 wpm, ceil, min 1)
 //
 // This file is the single source of truth consumed by src/lib/data.ts.
 // Edit content/<kind>/<slug>.<locale>.mdx, run this script, commit both.
 
-import matter from 'gray-matter';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import matter from 'gray-matter';
 
-const WORDS_PER_MINUTE = 200;
 const locales = ['pt-BR', 'en', 'es'];
 const defaultLocale = 'pt-BR';
 const root = resolve(process.cwd());
@@ -27,22 +25,12 @@ const required = (value, path) => {
 	return value;
 };
 
-const stripJsxBlocks = (text) =>
-	text
-		.replace(/<Snippet[\s\S]*?<\/Snippet>/g, '')
-		.replace(/<Callout[\s\S]*?<\/Callout>/g, '')
-		.replace(/```[\s\S]*?```/g, '')
-		.replace(/`[^`]+`/g, '');
-
-const countWords = (text) =>
-	text
-		.split(/\s+/)
-		.filter((token) => /[a-zA-ZÀ-ÿ0-9]/.test(token)).length;
-
-const groupBySlug = (dir, suffix) => {
+const groupBySlug = (dir, _suffix) => {
 	const result = new Map();
 	for (const file of readdirSync(dir)) {
-		const match = file.match(new RegExp(`^(.+)\\.(${locales.join('|')})\\.mdx$`));
+		const match = file.match(
+			new RegExp(`^(.+)\\.(${locales.join('|')})\\.mdx$`),
+		);
 		if (!match) continue;
 		const [, slug, locale] = match;
 		if (!result.has(slug)) result.set(slug, new Map());
@@ -62,29 +50,20 @@ const translatedField = (bySlug, key, slug) => {
 	return translated;
 };
 
-const readingMinutes = (bySlug) => {
-	const defaultEntry = bySlug.get(defaultLocale);
-	if (!defaultEntry) return 1;
-	const prose = stripJsxBlocks(defaultEntry.content);
-	const words = countWords(prose);
-	return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
-};
-
 const buildPosts = () => {
 	const grouped = groupBySlug(postsDir);
 	const posts = [];
 	for (const [slug, bySlug] of grouped) {
 		const def = bySlug.get(defaultLocale);
-		if (!def) throw new Error(`Missing ${defaultLocale} MDX for post "${slug}"`);
+		if (!def)
+			throw new Error(`Missing ${defaultLocale} MDX for post "${slug}"`);
 		const d = def.data;
 		posts.push({
 			id: slug,
 			cat: required(d.cat, `${slug}.cat`),
 			dateIso: required(d.dateIso, `${slug}.dateIso`),
-			min: readingMinutes(bySlug),
 			title: translatedField(bySlug, 'title', slug),
 			excerpt: translatedField(bySlug, 'excerpt', slug),
-			teaser: d.teaser ?? null,
 		});
 	}
 	posts.sort((a, b) => (a.dateIso < b.dateIso ? 1 : -1));
@@ -96,7 +75,8 @@ const buildProjects = () => {
 	const projects = [];
 	for (const [slug, bySlug] of grouped) {
 		const def = bySlug.get(defaultLocale);
-		if (!def) throw new Error(`Missing ${defaultLocale} MDX for project "${slug}"`);
+		if (!def)
+			throw new Error(`Missing ${defaultLocale} MDX for project "${slug}"`);
 		const d = def.data;
 		// `hidden: true` guarda o texto no repositório sem publicar o projeto.
 		if (d.hidden) continue;

@@ -1,7 +1,6 @@
 import { BlogList } from '@/app/_components/blog-list';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Suspense } from 'react';
 
 export async function generateMetadata({
 	params,
@@ -27,15 +26,15 @@ export default async function BlogPage({
 
 	return (
 		<div className="page-width pt-10 md:pt-14">
-			<h1 className="text-balance font-display text-[40px] leading-[1.12] tracking-[-0.015em] md:text-[60px]">
+			<h1 className="text-balance font-display text-[44px] leading-[1.1] tracking-[-0.015em] md:text-[72px]">
 				{t('title')}
 			</h1>
 			<p className="mt-5 max-w-[700px] text-[19px] text-secondary leading-[1.6] md:text-[21px]">
 				{t('description')}
 			</p>
-			<Suspense>
+			<div className="mt-8 lg:mt-10">
 				<BlogList />
-			</Suspense>
+			</div>
 		</div>
 	);
 }
